@@ -765,6 +765,9 @@
     @media (min-width: 861px) {
       #hypothesis-form { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
     }
+    .ai-hint { margin-top: 14px; background: #e8f3ff; border-color: #c9e2ff; color: #1b4f9c; }
+    .ai-hint strong { color: #123b78; }
+    #ai-collect { scroll-margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -833,6 +836,7 @@
             <button id="manual-run" type="button">이 값으로 판정</button>
           </div>
         </div>
+        <div class="dataset-note ai-hint"><strong>근거 자료는 본인 AI로 모을 수 있습니다.</strong> 직접 입력한 종목은 준비된 근거가 없어 판정이 "판단 보류"로 시작합니다. 본인 Gemini API 키를 아래 "7. 내 AI로 최신 자료 수집" 칸에 넣고 [AI로 자료 수집]을 누르면 AI가 이 종목의 최신 공개 자료를 찾아 근거에 추가하고 판정을 다시 계산합니다. 키가 없으면 "직접 찾은 자료 추가"로 자료를 넣어도 됩니다. <a class="source-link" href="#ai-collect">API 키 넣는 칸으로 이동</a></div>
       </div>
       <div id="form-error" class="error-text" role="alert"></div>
       <div id="stock-info" class="stock-info"></div>
