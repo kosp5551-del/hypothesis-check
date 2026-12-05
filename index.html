@@ -689,6 +689,82 @@
     .evidence-date, .missing-source, .empty-note, .status-msg, .metric-label, .metric-sub, .lens-rule, .stock-meta-row { color: #6b7684; }
     .stock-info { border-top-color: #eef0f3; }
     footer { border-top-color: #e5e8eb; color: #6b7684; }
+    /* polish: readable sizes, softer cards, consistent controls */
+    body { font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1040px; }
+    header { position: relative; overflow: hidden; padding: 52px 40px 44px; border-radius: 20px; }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+    header::before { margin-bottom: 14px; font-size: 12px; font-weight: 600; }
+    header h1 { margin-bottom: 14px; font-size: 52px; }
+    header p { max-width: 640px; font-size: 17px; line-height: 1.6; }
+    .card { padding: 32px; margin-bottom: 24px; border-radius: 16px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .card h2 { margin-bottom: 20px; padding-bottom: 16px; font-size: 22px; }
+    .card h3 { margin-top: 22px; margin-bottom: 10px; font-size: 16px; }
+    .quickstart-bar { padding: 18px 24px; margin-bottom: 24px; border-radius: 16px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06); }
+    .quickstart-label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; }
+    label, .seg-field { font-size: 13px; font-weight: 600; }
+    input, select { min-height: 46px; font-size: 15px; transition: border-color 0.15s, box-shadow 0.15s; }
+    input:hover, select:hover { border-color: #8b95a1; }
+    input:focus, select:focus { outline: none; border-color: #3182f6; box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.2); }
+    button, .quickstart-btn { min-height: 46px; font-size: 15px; font-weight: 600; box-shadow: 0 2px 6px rgba(49, 130, 246, 0.3); transition: background 0.15s, transform 0.05s, box-shadow 0.15s; }
+    button:active, .quickstart-btn:active { transform: translateY(1px); }
+    .seg-btn { min-height: 42px; font-weight: 500; box-shadow: none; }
+    .seg-btn.is-active { box-shadow: 0 2px 6px rgba(49, 130, 246, 0.3); }
+    .stock-title-row { font-size: 17px; }
+    .stock-meta-row { font-size: 14px; color: #4e5968; }
+    .dataset-note { padding: 10px 14px; font-size: 13px; line-height: 1.6; }
+    .section-eyebrow { font-size: 13px; font-weight: 600; color: #6b7684; }
+    .verdict-badge { padding: 14px 28px; font-size: 36px; letter-spacing: -0.02em; }
+    .verdict-counts { font-size: 14px; color: #4e5968; }
+    .metric-box { padding: 18px 20px; background: #fff; border: 1px solid #e5e8eb; border-radius: 14px; }
+    .metric-label { font-size: 13px; font-weight: 600; }
+    .metric-value { margin: 6px 0 4px; font-size: 30px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .metric-sub { font-size: 13px; }
+    .bullet-list li, .risk-list li { margin-bottom: 8px; font-size: 15px; line-height: 1.65; }
+    .factor-table { font-size: 15px; }
+    .factor-table th, .factor-table td { padding: 12px 14px; }
+    .factor-table th { font-size: 13px; font-weight: 600; }
+    .factor-table tbody tr:hover { background: #f9fafb; }
+    .support-num, .against-num { font-variant-numeric: tabular-nums; }
+    .lens-disclaimer { padding: 10px 14px; font-size: 13px; }
+    .lens-card { padding: 18px 20px; background: #fff; }
+    .lens-name { font-size: 16px; }
+    .lens-rule { font-size: 13px; line-height: 1.6; }
+    .lens-value { font-size: 14px; }
+    .evidence-card { padding: 16px 18px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+    .evidence-title { font-size: 16px; line-height: 1.45; }
+    .evidence-summary { font-size: 14px; line-height: 1.65; }
+    .evidence-date { font-size: 13px; }
+    .pill { padding: 3px 10px; font-size: 12px; font-weight: 600; }
+    .source-link { font-size: 14px; font-weight: 600; }
+    .empty-note, .status-msg { font-size: 14px; line-height: 1.6; }
+    .status-msg:not(:empty) { margin-top: 12px; padding: 12px 14px; background: #e8f3ff; border: 1px solid #c9e2ff; border-radius: 10px; color: #1b4f9c; }
+    .error-text:not(:empty) { margin-top: 10px; font-size: 14px; font-weight: 600; }
+    footer { padding: 24px 0 8px; text-align: center; font-size: 13px; }
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      header { padding: 32px 22px 28px; border-radius: 16px; }
+      header h1 { font-size: 34px; }
+      header p { font-size: 15px; }
+      .card { padding: 20px 18px; border-radius: 14px; }
+      .card h2 { font-size: 19px; }
+      .quickstart-bar { padding: 16px 18px; }
+      .verdict-badge { padding: 12px 20px; font-size: 28px; }
+      .metric-value { font-size: 26px; }
+    }
+    @media (min-width: 861px) {
+      #hypothesis-form { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr auto; gap: 14px; align-items: end; }
+    }
   </style>
 </head>
 <body>
@@ -732,6 +808,32 @@
           <button id="run" type="button">가설 점검하기</button>
         </div>
       </form>
+      <div class="dataset-note">준비된 종목이 아니어도 됩니다. 다른 종목코드 6자리를 넣고 "가설 점검하기"를 누르면 주가와 EPS를 직접 적는 칸이 열립니다.</div>
+      <div id="manual-entry" class="manual-entry" hidden>
+        <h3>직접 입력</h3>
+        <div class="dataset-note">증권 앱이나 포털의 종목 화면에 나오는 숫자를 그대로 적어 주세요. PER을 비우면 주가 ÷ EPS 로 계산합니다.</div>
+        <div class="form-grid">
+          <label>
+            종목명 (선택)
+            <input id="manual-name" type="text" placeholder="종목명, 예: 현대차" />
+          </label>
+          <label>
+            현재 주가 (원)
+            <input id="manual-price" type="number" min="1" step="1" placeholder="현재 주가(원), 예: 250000" />
+          </label>
+          <label>
+            EPS (원)
+            <input id="manual-eps" type="number" step="1" placeholder="주당순이익 EPS(원), 예: 40000" />
+          </label>
+          <label>
+            PER (배)
+            <input id="manual-per" type="number" step="0.1" placeholder="PER(배), 비우면 자동 계산" />
+          </label>
+          <div>
+            <button id="manual-run" type="button">이 값으로 판정</button>
+          </div>
+        </div>
+      </div>
       <div id="form-error" class="error-text" role="alert"></div>
       <div id="stock-info" class="stock-info"></div>
     </section>
@@ -2023,6 +2125,8 @@ return { LENS_RESULTS, LENS_DISCLAIMER, evaluateLenses };
   const state = {
     datasets: {},
     currentCode: '000000',
+    manual: {},
+    manualFor: null,
   };
 
   for (const [code, raw] of Object.entries(EMBEDDED_DATASETS)) {
@@ -2178,6 +2282,8 @@ return { LENS_RESULTS, LENS_DISCLAIMER, evaluateLenses };
     const badges = [];
     if (dataset.isSample) {
       badges.push('<span class="sample-badge">' + escapeHtml(dataset.sampleNotice || '샘플 데이터') + '</span>');
+    } else if (state.manual[dataset.code]) {
+      badges.push('<span class="sample-badge">직접 입력한 값</span>');
     } else {
       badges.push('<span class="real-badge">실제 종목 자료</span>');
     }
@@ -2353,6 +2459,42 @@ return { LENS_RESULTS, LENS_DISCLAIMER, evaluateLenses };
     );
   }
 
+  function clearManualInputs() {
+    ['manual-name', 'manual-price', 'manual-eps', 'manual-per'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+
+  function readManualInputs() {
+    function textOf(id) {
+      const el = document.getElementById(id);
+      return String(el ? el.value : '').trim();
+    }
+    const name = textOf('manual-name');
+    const priceText = textOf('manual-price');
+    const epsText = textOf('manual-eps');
+    const perText = textOf('manual-per');
+
+    if (!priceText || !epsText) {
+      return { error: '준비된 자료가 없는 종목입니다. 아래에 현재 주가와 EPS를 적고 "이 값으로 판정"을 눌러 주세요.' };
+    }
+    const price = Number(priceText);
+    const eps = Number(epsText);
+    if (!Number.isFinite(price) || price <= 0) {
+      return { error: '현재 주가는 0보다 큰 숫자로 입력해 주세요.' };
+    }
+    if (!Number.isFinite(eps) || eps <= 0) {
+      return { error: 'EPS는 0보다 큰 숫자로 입력해 주세요. 적자(EPS 0 이하) 종목은 이 계산 방식으로 점검할 수 없습니다.' };
+    }
+    let per = perText ? Number(perText) : price / eps;
+    if (!Number.isFinite(per) || per <= 0) {
+      return { error: 'PER은 0보다 큰 숫자로 입력하거나 비워 두세요.' };
+    }
+    per = Math.round(per * 100) / 100;
+    return { name: name, price: price, eps: eps, per: per };
+  }
+
   function runEvaluation() {
     const codeInput = document.getElementById('stock-code');
     const monthsInput = document.getElementById('months');
@@ -2363,20 +2505,73 @@ return { LENS_RESULTS, LENS_DISCLAIMER, evaluateLenses };
     const months = Number(monthsInput ? monthsInput.value : 12);
     const targetReturnPct = Number(returnInput ? returnInput.value : 15);
 
-    const dataset = state.datasets[code];
+    let dataset = state.datasets[code];
+    const manualEl = document.getElementById('manual-entry');
+    const isManual = !dataset || Boolean(state.manual[code]);
+    if (manualEl) {
+      manualEl.hidden = !isManual;
+    }
+
+    if (isManual) {
+      const infoEl = document.getElementById('stock-info');
+      if (!/^\d{6}$/.test(code)) {
+        if (manualEl) manualEl.hidden = true;
+        if (infoEl) infoEl.innerHTML = '';
+        if (errorEl) {
+          errorEl.textContent = '종목코드는 숫자 6자리로 입력해 주세요. 예: 005380';
+        }
+        return;
+      }
+      if (state.manualFor !== code) {
+        if (state.manualFor !== null) {
+          clearManualInputs();
+        }
+        state.manualFor = code;
+      }
+      const manual = readManualInputs();
+      if (manual.error) {
+        if (errorEl) {
+          errorEl.textContent = manual.error;
+        }
+        if (dataset) {
+          renderStockHeader(dataset);
+          return;
+        }
+        if (infoEl) {
+          infoEl.innerHTML =
+            '<div class="dataset-note">' + escapeHtml(code) +
+            ' 종목은 준비된 자료가 없습니다. 아래 "직접 입력"에 숫자를 적으면 같은 방식으로 점검합니다.</div>';
+        }
+        state.currentCode = code;
+        ['verdict', 'conditions', 'support', 'against', 'unverified'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.innerHTML = id === 'verdict'
+              ? '<div class="dataset-note">주가와 EPS를 입력하면 여기에 판정이 나옵니다.</div>'
+              : '';
+          }
+        });
+        return;
+      }
+      dataset = normalizeEvidenceData({
+        code: code,
+        name: manual.name || code,
+        isSample: false,
+        note: '주가, EPS, PER은 사용자가 직접 입력한 값입니다. 자동으로 수집한 자료가 아닙니다.',
+        price: manual.price,
+        eps: manual.eps,
+        per: manual.per,
+        items: dataset ? dataset.allItems || [] : [],
+      });
+      state.datasets[code] = dataset;
+      state.manual[code] = true;
+    }
+
     renderStockHeader(dataset);
 
     const stockSelect = document.getElementById('stock-select');
-    if (stockSelect && dataset) {
+    if (stockSelect && dataset && !isManual) {
       stockSelect.value = code;
-    }
-
-    if (!dataset) {
-      const availableCodes = Object.keys(state.datasets).join(', ');
-      if (errorEl) {
-        errorEl.textContent = '등록된 종목코드가 아닙니다. 준비된 종목코드(' + availableCodes + ')를 입력해 주세요.';
-      }
-      return;
     }
 
     if (!Number.isFinite(months) || months <= 0) {
@@ -2550,6 +2745,11 @@ return { LENS_RESULTS, LENS_DISCLAIMER, evaluateLenses };
     const runBtn = document.getElementById('run');
     if (runBtn) {
       runBtn.addEventListener('click', runEvaluation);
+    }
+
+    const manualRunBtn = document.getElementById('manual-run');
+    if (manualRunBtn) {
+      manualRunBtn.addEventListener('click', runEvaluation);
     }
 
     function runQuickstart(code) {
