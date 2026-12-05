@@ -473,6 +473,86 @@
         overflow-x: auto;
       }
     }
+    /* theme: black background, light large headings, square outlined buttons */
+    :root {
+      --bg: #000000;
+      --card: #0d0d0d;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --border: #2a2a2a;
+      --primary: #ffffff;
+      --primary-hover: #d9d9d9;
+      --high-bg: rgba(74, 222, 128, 0.14);
+      --high-text: #6ee7a0;
+      --medium-bg: rgba(250, 204, 21, 0.14);
+      --medium-text: #f5d565;
+      --low-bg: rgba(248, 113, 113, 0.16);
+      --low-text: #ff8f8f;
+      --pending-bg: rgba(255, 255, 255, 0.1);
+      --pending-text: #d4d4d4;
+    }
+    body {
+      padding: 0 0 56px;
+      background: #000;
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+    .container { max-width: 1080px; padding: 0 24px; }
+    header { margin: 0 0 28px; padding: 72px 0 40px; border-bottom: 1px solid #2a2a2a; }
+    header::before {
+      content: "HYPOTHESIS CHECK";
+      display: block;
+      margin-bottom: 18px;
+      font-size: 13px;
+      letter-spacing: 0.32em;
+      color: #a3a3a3;
+    }
+    header h1 { margin-bottom: 18px; font-size: 64px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.1; }
+    header p { max-width: 700px; font-size: 18px; font-weight: 300; color: #d4d4d4; }
+    .card { padding: 28px; margin-bottom: 20px; background: #0d0d0d; border: 1px solid #2a2a2a; border-radius: 0; box-shadow: none; }
+    .card h2 { margin-bottom: 18px; font-size: 24px; font-weight: 400; letter-spacing: -0.01em; }
+    .card h3 { font-size: 16px; font-weight: 500; color: #e5e5e5; }
+    label, .seg-field { color: #d4d4d4; font-weight: 500; }
+    input, select { padding: 12px 14px; background: #000; color: #fff; border: 1px solid #4d4d4d; border-radius: 0; font-size: 15px; }
+    input::placeholder { color: #7a7a7a; }
+    input:focus, select:focus, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    button { padding: 12px 20px; background: #fff; color: #000; border: 1px solid #fff; border-radius: 0; font-weight: 600; transition: background 0.15s, color 0.15s; }
+    button:hover { background: transparent; color: #fff; }
+    .quickstart-bar { margin-bottom: 28px; padding: 0; gap: 12px; background: transparent; border: 0; }
+    .quickstart-label { font-size: 12px; letter-spacing: 0.2em; color: #a3a3a3; }
+    .quickstart-btn { padding: 14px 24px; background: transparent; color: #fff; border: 1px solid #fff; border-radius: 0; font-size: 15px; font-weight: 500; }
+    .quickstart-btn:hover { background: #fff; color: #000; }
+    .seg-btn { background: transparent; color: #d4d4d4; border: 1px solid #4d4d4d; }
+    .seg-btn:hover { background: #1f1f1f; color: #fff; }
+    .seg-btn.is-active, .seg-btn.is-active:hover { background: #fff; border-color: #fff; color: #000; }
+    .stock-info { border-top-color: #2a2a2a; }
+    .dataset-note, .lens-disclaimer { background: #141414; border: 1px solid #2a2a2a; border-radius: 0; color: #c7c7c7; }
+    .metric-box, .evidence-card, .lens-card { background: #141414; border: 1px solid #2a2a2a; border-radius: 0; }
+    .metric-value { font-size: 30px; font-weight: 300; color: #fff; }
+    .verdict-badge { padding: 10px 22px; border-radius: 0; font-size: 34px; font-weight: 400; }
+    .pill, .real-badge, .sample-badge, .lens-badge { border-radius: 0; }
+    .pill-type { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .pill-factor { background: transparent; color: #c7c7c7; border: 1px solid #4d4d4d; }
+    .real-badge { background: transparent; color: #fff; border: 1px solid #fff; }
+    .sample-badge { background: transparent; color: #f5d565; border: 1px solid #f5d565; }
+    .factor-table th { background: #141414; color: #c7c7c7; }
+    .factor-table th, .factor-table td { border-color: #2a2a2a; }
+    .source-link { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .error-text { color: #ff8f8f; }
+    .evidence-date, .missing-source, .empty-note, .status-msg, .metric-label, .metric-sub, .lens-rule, .stock-meta-row { color: #a3a3a3; }
+    .evidence-summary { color: #d4d4d4; }
+    .evidence-title { color: #fff; }
+    .bullet-list li { color: #e5e5e5; }
+    .risk-list li { color: #ffb4b4; }
+    footer { padding-top: 24px; border-top-color: #2a2a2a; color: #a3a3a3; }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      header { padding: 40px 0 28px; }
+      header h1 { font-size: 38px; }
+      header p { font-size: 15px; }
+      .card { padding: 18px; }
+      .verdict-badge { font-size: 26px; }
+      .metric-value { font-size: 24px; }
+    }
   </style>
 </head>
 <body>
