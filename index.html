@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>투자 가설 점검기</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5a6778;
+      --border: #dce3ec;
+      --primary: #1f5eff;
+      --primary-hover: #1749cc;
+      --high-bg: #e7f6ed;
+      --high-text: #146c3a;
+      --medium-bg: #fff5e0;
+      --medium-text: #945d00;
+      --low-bg: #fdecec;
+      --low-text: #a61d24;
+      --pending-bg: #eef2f6;
+      --pending-text: #475467;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .quickstart-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: #eef4ff;
+      border: 1px solid #c9dbff;
+      border-radius: 12px;
+    }
+    .quickstart-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a4db3;
+      margin-right: 4px;
+    }
+    .quickstart-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .quickstart-btn:hover {
+      background: var(--primary-hover);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: var(--primary-hover);
+    }
+    .stock-info {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .stock-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .stock-meta-row {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dataset-note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f2f6fc;
+      border: 1px solid #d5e2f5;
+      font-size: 12px;
+      color: #2f4566;
+    }
+    .sample-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff3cd;
+      color: #7c5200;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #f0d78c;
+    }
+    .real-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      color: #1a4db3;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #c5dafc;
+    }
+    .error-text {
+      color: var(--low-text);
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .verdict-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .verdict-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .badge-high { background: var(--high-bg); color: var(--high-text); }
+    .badge-medium { background: var(--medium-bg); color: var(--medium-text); }
+    .badge-low { background: var(--low-bg); color: var(--low-text); }
+    .badge-pending { background: var(--pending-bg); color: var(--pending-text); }
+    .verdict-counts {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .reasons-block {
+      margin-bottom: 16px;
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .bullet-list li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .risk-list li {
+      color: #6b2226;
+    }
+    .factor-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .factor-table th, .factor-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .factor-table th.num, .factor-table td.num {
+      text-align: right;
+    }
+    .support-num { color: var(--high-text); font-weight: 600; }
+    .against-num { color: var(--low-text); font-weight: 600; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .lens-disclaimer {
+      margin: 0 0 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f2f6fc;
+      border: 1px solid #d5e2f5;
+      color: #2f4566;
+      font-size: 13px;
+    }
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .lens-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lens-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lens-name {
+      margin: 0;
+      font-size: 15px;
+    }
+    .lens-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .lens-rule {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .lens-value {
+      font-size: 13px;
+      color: var(--text);
+      margin-top: auto;
+    }
+    .evidence-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .evidence-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+    .evidence-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .pill-type { background: #e8f0fe; color: #1a4db3; }
+    .pill-factor { background: #eef2f6; color: #344054; }
+    .evidence-date { color: var(--muted); margin-left: auto; }
+    .evidence-title {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+    .evidence-summary {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: #344054;
+    }
+    .unverified-reason {
+      font-size: 12px;
+      color: var(--medium-text);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .evidence-footer {
+      font-size: 12px;
+    }
+    .source-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source-link:hover { text-decoration: underline; }
+    .missing-source { color: var(--muted); }
+    .empty-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 4px 0;
+    }
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .add-grid .full-width {
+      grid-column: 1 / -1;
+    }
+    .add-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-msg {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .seg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .seg-btn {
+      background: #fff;
+      color: #1f2933;
+      border: 1px solid #cbd2d9;
+      padding: 8px 12px;
+      font-weight: 500;
+    }
+    .seg-btn:hover {
+      background: #eef2f6;
+    }
+    .seg-btn.is-active,
+    .seg-btn.is-active:hover {
+      background: #1a4db3;
+      border-color: #1a4db3;
+      color: #fff;
+    }
+    .evidence-title,
+    .evidence-summary,
+    .dataset-note,
+    .stock-meta-row,
+    .bullet-list li {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 12px;
+      }
+      header h1 {
+        font-size: 22px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .form-grid,
+      .add-grid,
+      .evidence-columns,
+      .two-col,
+      .metric-grid,
+      .lens-grid {
+        grid-template-columns: 1fr;
+      }
+      .quickstart-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .quickstart-btn,
+      #run,
+      .add-actions button {
+        width: 100%;
+      }
+      .factor-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>투자 가설 점검기</h1>
+      <p>종목코드, 투자 기간, 목표 수익률을 입력하면 공개 자료를 바탕으로 가설의 달성 가능성과 필요한 조건을 정리해 줍니다.</p>
+    </header>
+
+    <section class="quickstart-bar" aria-label="예시 종목 빠른 체험">
+      <span class="quickstart-label">빠른 체험</span>
+      <button id="try-samsung" type="button" class="quickstart-btn">삼성전자 예시로 체험하기</button>
+      <button id="try-hynix" type="button" class="quickstart-btn">SK하이닉스 예시로 체험하기</button>
+    </section>
+
+    <section class="card">
+      <h2>1. 가설 입력</h2>
+      <form id="hypothesis-form" class="form-grid">
+        <label>
+          준비된 종목 선택
+          <select id="stock-select">
+            <option value="000660">SK하이닉스 (000660) (수집 자료)</option>
+            <option value="005930">삼성전자 (005930) (수집 자료)</option>
+            <option value="000000">샘플전자 (000000) (샘플 데이터)</option>
+          </select>
+        </label>
+        <label>
+          종목코드
+          <input id="stock-code" list="stock-options" type="text" value="005930" placeholder="종목코드 6자리, 예: 005930" required />
+          <datalist id="stock-options"></datalist>
+        </label>
+        <label>
+          투자 기간 (개월)
+          <input id="months" type="number" min="1" step="1" value="12" placeholder="투자 기간(개월), 예: 12" required />
+        </label>
+        <label>
+          목표 수익률 (%)
+          <input id="target-return" type="number" step="0.5" value="15" placeholder="목표 수익률(%), 예: 30" required />
+        </label>
+        <div>
+          <button id="run" type="button">가설 점검하기</button>
+        </div>
+      </form>
+      <div id="form-error" class="error-text" role="alert"></div>
+      <div id="stock-info" class="stock-info"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. 판정과 이유</h2>
+      <div id="verdict"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 가설이 성립하려면 필요한 조건</h2>
+      <div id="conditions"></div>
+    </section>
+
+    <section class="card" id="lenses">
+      <h2>투자 대가 관점 카드</h2>
+      <p class="lens-disclaimer">유명 투자자가 공개적으로 밝힌 원칙을 단순화한 규칙입니다. 그 투자자가 직접 평가한 결과가 아닙니다.</p>
+      <div id="lenses-grid" class="lens-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. 지지 근거와 반박 근거</h2>
+      <div class="evidence-columns">
+        <div>
+          <h3>지지 근거</h3>
+          <div id="support"></div>
+        </div>
+        <div>
+          <h3>반박 근거</h3>
+          <div id="against"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. 확인 필요 (출처 링크 또는 날짜 미확인)</h2>
+      <p class="empty-note">출처 링크나 작성일이 없는 자료는 판정에 반영하지 않고 아래에 따로 모아 둡니다.</p>
+      <div id="unverified"></div>
+    </section>
+
+    <section class="card" id="add-evidence">
+      <h2>6. 직접 찾은 자료 추가</h2>
+      <p class="empty-note">증권사 리포트, 기사, IR 자료를 한 줄 요약과 출처 링크로 추가하면 판정을 바로 다시 계산합니다.</p>
+      <form id="add-evidence-form">
+        <div class="add-grid">
+          <div class="seg-field">
+            <span class="seg-label">자료 유형</span>
+            <input id="ev-type" type="hidden" value="증권사 리포트" />
+            <div class="seg-group" data-target="ev-type">
+              <button type="button" class="seg-btn is-active" data-value="증권사 리포트" aria-pressed="true">증권사 리포트</button>
+              <button type="button" class="seg-btn" data-value="기사" aria-pressed="false">기사</button>
+              <button type="button" class="seg-btn" data-value="IR 자료" aria-pressed="false">IR 자료</button>
+            </div>
+          </div>
+          <div class="seg-field">
+            <span class="seg-label">가설을 지지하는 자료인가요, 반박하는 자료인가요?</span>
+            <input id="ev-direction" type="hidden" value="지지" />
+            <div class="seg-group" data-target="ev-direction">
+              <button type="button" class="seg-btn is-active" data-value="지지" aria-pressed="true">지지 자료</button>
+              <button type="button" class="seg-btn" data-value="반박" aria-pressed="false">반박 자료</button>
+            </div>
+          </div>
+          <div class="seg-field full-width">
+            <span class="seg-label">어떤 요인에 대한 자료인가요?</span>
+            <input id="ev-factor" type="hidden" value="P" />
+            <div class="seg-group" data-target="ev-factor">
+              <button type="button" class="seg-btn is-active" data-value="P" aria-pressed="true">가격(P)</button>
+              <button type="button" class="seg-btn" data-value="Q" aria-pressed="false">판매량(Q)</button>
+              <button type="button" class="seg-btn" data-value="C" aria-pressed="false">비용(C)</button>
+              <button type="button" class="seg-btn" data-value="밸류에이션" aria-pressed="false">밸류에이션</button>
+            </div>
+          </div>
+          <label>
+            작성일
+            <input id="ev-date" type="text" inputmode="numeric" placeholder="작성일, 예: 2026-12-05" />
+          </label>
+          <label class="full-width">
+            제목
+            <input id="ev-title" type="text" placeholder="자료 제목, 예: 신규 제품 출하량 확대 분석" required />
+          </label>
+          <label class="full-width">
+            출처 링크 (비워두면 확인 필요로 분류)
+            <input id="ev-url" type="url" placeholder="출처 링크, 예: https://example.com/article" />
+          </label>
+          <label class="full-width">
+            한 줄 요약
+            <input id="ev-summary" type="text" placeholder="한 줄 요약, 핵심 내용을 한 문장으로 적어 주세요." required />
+          </label>
+        </div>
+        <div class="add-actions">
+          <button type="submit">자료 추가하고 다시 판정</button>
+          <span id="add-evidence-msg" class="status-msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      투자 권유가 아닙니다. 입력한 가설을 공개 자료로 점검한 결과입니다.
+    </footer>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  const HypothesisModule = (() => {
+function isValidNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function round2(value) {
+  if (!isValidNumber(value)) {
+    return null;
+  }
+  const rounded = Math.round((value + Math.sign(value) * Number.EPSILON) * 100) / 100;
+  return rounded === 0 ? 0 : rounded;
+}
+
+/**
+ * 목표 주가 = 현재 주가 * (1 + 목표 수익률 / 100)
+ */
+function calcTargetPrice(price, targetReturnPct) {
+  if (!isValidNumber(price) || price <= 0 || !isValidNumber(targetReturnPct)) {
+    return null;
+  }
+  const returnFactor = 1 + targetReturnPct / 100;
+  if (returnFactor < 0) {
+    return null;
+  }
+  return round2(price * returnFactor);
+}
+
+/**
+ * 연환산 수익률(%) = ((1 + 목표 수익률 / 100) ^ (12 / 투자기간개월) - 1) * 100
+ */
+function calcAnnualizedReturn(targetReturnPct, months) {
+  if (!isValidNumber(targetReturnPct) || !isValidNumber(months) || months <= 0) {
+    return null;
+  }
+  const returnFactor = 1 + targetReturnPct / 100;
+  if (returnFactor < 0) {
+    return null;
+  }
+  if (returnFactor === 0) {
+    return -100;
+  }
+  const annualized = (Math.pow(returnFactor, 12 / months) - 1) * 100;
+  return round2(annualized);
+}
+
+/**
+ * PER이 그대로일 때 필요한 연환산 EPS 성장률(%)
+ * 주가 = EPS * PER 이므로 PER 불변 시 필요한 연 EPS 성장률은 연환산 수익률과 같다.
+ */
+function calcRequiredEpsGrowth(targetReturnPct, months = 12) {
+  return calcAnnualizedReturn(targetReturnPct, months);
+}
+
+/**
+ * 증권사 전망대로 이익(EPS)이 늘 때 필요한 PER과 그 변화율(%)
+ */
+function calcRequiredPer({
+  per,
+  price,
+  eps,
+  months = 12,
+  targetReturnPct,
+  consensusEpsGrowthPct,
+} = {}) {
+  const effectivePer =
+    isValidNumber(per) && per > 0
+      ? per
+      : isValidNumber(price) && price > 0 && isValidNumber(eps) && eps > 0
+        ? price / eps
+        : null;
+
+  const effectiveEps =
+    isValidNumber(eps) && eps > 0
+      ? eps
+      : isValidNumber(price) && price > 0 && effectivePer !== null
+        ? price / effectivePer
+        : null;
+
+  if (
+    !isValidNumber(months) ||
+    months <= 0 ||
+    !isValidNumber(consensusEpsGrowthPct)
+  ) {
+    return {
+      projectedEps: null,
+      projectedEpsGrowthPct: null,
+      requiredPer: null,
+      requiredPerChangePct: null,
+    };
+  }
+
+  const growthBase = 1 + consensusEpsGrowthPct / 100;
+  if (growthBase <= 0) {
+    return {
+      projectedEps: null,
+      projectedEpsGrowthPct: null,
+      requiredPer: null,
+      requiredPerChangePct: null,
+    };
+  }
+
+  const years = months / 12;
+  const projectedEpsFactor = Math.pow(growthBase, years);
+  const projectedEpsGrowthPct = round2((projectedEpsFactor - 1) * 100);
+  const projectedEps = effectiveEps !== null ? round2(effectiveEps * projectedEpsFactor) : null;
+
+  if (
+    effectivePer === null ||
+    !isValidNumber(targetReturnPct)
+  ) {
+    return {
+      projectedEps,
+      projectedEpsGrowthPct,
+      requiredPer: null,
+      requiredPerChangePct: null,
+    };
+  }
+
+  const returnFactor = 1 + targetReturnPct / 100;
+  if (returnFactor < 0) {
+    return {
+      projectedEps,
+      projectedEpsGrowthPct,
+      requiredPer: null,
+      requiredPerChangePct: null,
+    };
+  }
+
+  const rawRequiredPer = (effectivePer * returnFactor) / projectedEpsFactor;
+  const requiredPer = round2(rawRequiredPer);
+  const requiredPerChangePct = round2(((rawRequiredPer - effectivePer) / effectivePer) * 100);
+
+  return {
+    projectedEps,
+    projectedEpsGrowthPct,
+    requiredPer,
+    requiredPerChangePct,
+  };
+}
+
+/**
+ * 가설 계산 엔진
+ * 입력: { price, eps, per, months, targetReturnPct, consensusEpsGrowthPct }
+ */
+function calculateHypothesis(input = {}) {
+  const {
+    price = null,
+    eps = null,
+    per = null,
+    months = null,
+    targetReturnPct = null,
+    consensusEpsGrowthPct = null,
+  } = input ?? {};
+
+  const effectivePer =
+    isValidNumber(per) && per > 0
+      ? round2(per)
+      : isValidNumber(price) && price > 0 && isValidNumber(eps) && eps > 0
+        ? round2(price / eps)
+        : null;
+
+  const effectiveEps =
+    isValidNumber(eps) && eps > 0
+      ? round2(eps)
+      : isValidNumber(price) && price > 0 && isValidNumber(per) && per > 0
+        ? round2(price / per)
+        : null;
+
+  const targetPrice = calcTargetPrice(price, targetReturnPct);
+  const annualizedReturnPct = calcAnnualizedReturn(targetReturnPct, months);
+  const requiredEpsGrowthPct = calcRequiredEpsGrowth(targetReturnPct, months);
+  const requiredTotalEpsGrowthPct = isValidNumber(targetReturnPct)
+    ? round2(targetReturnPct)
+    : null;
+  const requiredEps =
+    effectiveEps !== null && isValidNumber(targetReturnPct) && 1 + targetReturnPct / 100 >= 0
+      ? round2(effectiveEps * (1 + targetReturnPct / 100))
+      : null;
+
+  const {
+    projectedEps,
+    projectedEpsGrowthPct,
+    requiredPer,
+    requiredPerChangePct,
+  } = calcRequiredPer({
+    per: isValidNumber(per) && per > 0 ? per : effectivePer,
+    price,
+    eps: isValidNumber(eps) && eps > 0 ? eps : effectiveEps,
+    months,
+    targetReturnPct,
+    consensusEpsGrowthPct,
+  });
+
+  return {
+    input: {
+      price: isValidNumber(price) ? price : null,
+      eps: effectiveEps,
+      per: effectivePer,
+      months: isValidNumber(months) ? months : null,
+      targetReturnPct: isValidNumber(targetReturnPct) ? targetReturnPct : null,
+      consensusEpsGrowthPct: isValidNumber(consensusEpsGrowthPct) ? consensusEpsGrowthPct : null,
+    },
+    targetPrice,
+    annualizedReturnPct,
+    requiredEpsGrowthPct,
+    requiredTotalEpsGrowthPct,
+    requiredEps,
+    projectedEps,
+    projectedEpsGrowthPct,
+    requiredPer,
+    requiredPerChangePct,
+  };
+}
+return { calcTargetPrice, calcAnnualizedReturn, calcRequiredEpsGrowth, calcRequiredPer, calculateHypothesis };
+})();
+  const EvidenceModule = (() => {
+const EVIDENCE_TYPES = Object.freeze(['증권사 리포트', '기사', 'IR 자료']);
+const EVIDENCE_DIRECTIONS = Object.freeze(['지지', '반박']);
+const EVIDENCE_FACTORS = Object.freeze(['P', 'Q', 'C', '밸류에이션']);
+
+function isValidNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function cleanString(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function normalizeCode(code) {
+  if (typeof code !== 'string' && typeof code !== 'number') {
+    return null;
+  }
+  const trimmed = String(code).trim();
+  return /^\d{6}$/.test(trimmed) ? trimmed : null;
+}
+function hasValidUrl(url) {
+  const cleaned = cleanString(url);
+  return /^https?:\/\/\S+$/i.test(cleaned);
+}
+function hasValidDate(date) {
+  const cleaned = cleanString(date);
+  return cleaned.length > 0;
+}
+function isVerifiedEvidence(item) {
+  if (!item || typeof item !== 'object') {
+    return false;
+  }
+  return hasValidUrl(item.url) && hasValidDate(item.date);
+}
+
+function getUnverifiedReason(item) {
+  const validUrl = hasValidUrl(item?.url);
+  const validDate = hasValidDate(item?.date);
+  if (!validUrl && !validDate) {
+    return '출처 링크와 날짜 확인 필요';
+  }
+  if (!validUrl) {
+    return '출처 링크 확인 필요';
+  }
+  if (!validDate) {
+    return '날짜 확인 필요';
+  }
+  return '';
+}
+function normalizeEvidenceItem(item = {}) {
+  const type = cleanString(item.type);
+  const title = cleanString(item.title);
+  const date = cleanString(item.date);
+  const url = cleanString(item.url);
+  const summary = cleanString(item.summary);
+  const direction = cleanString(item.direction);
+  const factor = cleanString(item.factor);
+
+  return {
+    type: EVIDENCE_TYPES.includes(type) ? type : type || '기사',
+    title,
+    date,
+    url,
+    summary,
+    direction: EVIDENCE_DIRECTIONS.includes(direction) ? direction : direction || '지지',
+    factor: EVIDENCE_FACTORS.includes(factor) ? factor : factor || '밸류에이션',
+  };
+}
+
+/**
+ * 근거 항목 목록을 검증된 항목(verified)과 확인 필요 항목(unverified)으로 분리한다.
+ * url 또는 date 가 없으면 unverified 로 분류한다.
+ */
+function partitionEvidence(items = []) {
+  const verified = [];
+  const unverified = [];
+
+  if (!Array.isArray(items)) {
+    return { verified, unverified };
+  }
+
+  for (const rawItem of items) {
+    if (!rawItem || typeof rawItem !== 'object') {
+      continue;
+    }
+    const item = normalizeEvidenceItem(rawItem);
+    if (isVerifiedEvidence(item)) {
+      verified.push(item);
+    } else {
+      unverified.push({
+        ...item,
+        status: '확인 필요',
+        reason: getUnverifiedReason(item),
+      });
+    }
+  }
+
+  return { verified, unverified };
+}
+
+function normalizeSummary(summary = {}) {
+  const src = summary && typeof summary === 'object' ? summary : {};
+  return {
+    consensusEpsGrowthPct: isValidNumber(src.consensusEpsGrowthPct)
+      ? src.consensusEpsGrowthPct
+      : null,
+    avgTargetPrice: isValidNumber(src.avgTargetPrice) ? src.avgTargetPrice : null,
+    reportCount: isValidNumber(src.reportCount) ? src.reportCount : null,
+    perHigh: isValidNumber(src.perHigh) ? src.perHigh : null,
+    perLow: isValidNumber(src.perLow) ? src.perLow : null,
+  };
+}
+
+/**
+ * 원본 근거 데이터 객체를 정규화하고 verified/unverified 를 분리한다.
+ */
+function normalizeEvidenceData(rawData) {
+  if (!rawData || typeof rawData !== 'object') {
+    return null;
+  }
+
+  const rawItems = Array.isArray(rawData.items)
+    ? rawData.items
+    : [
+        ...(Array.isArray(rawData.verified) ? rawData.verified : []),
+        ...(Array.isArray(rawData.unverified) ? rawData.unverified : []),
+      ];
+
+  const { verified, unverified } = partitionEvidence(rawItems);
+  const isSample = Boolean(rawData.isSample);
+
+  return {
+    code: cleanString(rawData.code),
+    name: cleanString(rawData.name),
+    isSample,
+    sampleNotice: cleanString(rawData.sampleNotice) || (isSample ? '샘플 데이터' : null),
+    source: cleanString(rawData.source) || null,
+    collectedAt: cleanString(rawData.collectedAt) || null,
+    note: cleanString(rawData.note) || null,
+    price: isValidNumber(rawData.price) ? rawData.price : null,
+    eps: isValidNumber(rawData.eps) ? rawData.eps : null,
+    per: isValidNumber(rawData.per) ? rawData.per : null,
+    summary: normalizeSummary(rawData.summary),
+    items: verified,
+    verified,
+    unverified,
+    allItems: [...verified, ...unverified],
+  };
+}
+
+/**
+ * 종목코드에 해당하는 근거 자료 fixture 를 불러와
+ * url 또는 date 가 없는 항목을 unverified 로 분리해 반환한다.
+ */
+return { EVIDENCE_TYPES, EVIDENCE_DIRECTIONS, EVIDENCE_FACTORS, hasValidUrl, hasValidDate, isVerifiedEvidence, normalizeEvidenceItem, partitionEvidence, normalizeEvidenceData };
+})();
+  const VerdictModule = ((EVIDENCE_FACTORS, partitionEvidence) => {
+const VERDICT_LEVELS = Object.freeze({
+  HIGH: '달성 가능성 높음',
+  MEDIUM: '보통',
+  LOW: '달성 가능성 낮음',
+  PENDING: '판단 보류',
+});
+const MIN_VERIFIED_EVIDENCE = 3;
+
+function isValidNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function round2(value) {
+  if (!isValidNumber(value)) {
+    return null;
+  }
+  const rounded = Math.round((value + Math.sign(value) * Number.EPSILON) * 100) / 100;
+  return rounded === 0 ? 0 : rounded;
+}
+
+function formatNumber(value) {
+  if (!isValidNumber(value)) {
+    return '-';
+  }
+  return Math.round(value).toLocaleString('ko-KR');
+}
+
+function formatPct(value) {
+  if (!isValidNumber(value)) {
+    return '-';
+  }
+  return `${round2(value)}%`;
+}
+
+function formatSignedPct(value) {
+  if (!isValidNumber(value)) {
+    return '-';
+  }
+  const rounded = round2(value);
+  return `${rounded > 0 ? '+' : ''}${rounded}%`;
+}
+
+function extractRawItems(evidenceData) {
+  if (Array.isArray(evidenceData)) {
+    return evidenceData;
+  }
+  if (!evidenceData || typeof evidenceData !== 'object') {
+    return [];
+  }
+  if (Array.isArray(evidenceData.allItems)) {
+    return evidenceData.allItems;
+  }
+  if (Array.isArray(evidenceData.verified) || Array.isArray(evidenceData.unverified)) {
+    return [
+      ...(Array.isArray(evidenceData.verified) ? evidenceData.verified : []),
+      ...(Array.isArray(evidenceData.unverified) ? evidenceData.unverified : []),
+    ];
+  }
+  if (Array.isArray(evidenceData.items)) {
+    return evidenceData.items;
+  }
+  return [];
+}
+
+function buildByFactor(verifiedItems) {
+  const byFactor = {};
+  for (const factor of EVIDENCE_FACTORS) {
+    byFactor[factor] = { support: 0, against: 0 };
+  }
+
+  for (const item of verifiedItems) {
+    const factor = Object.prototype.hasOwnProperty.call(byFactor, item.factor)
+      ? item.factor
+      : '밸류에이션';
+    if (item.direction === '반박') {
+      byFactor[factor].against += 1;
+    } else {
+      byFactor[factor].support += 1;
+    }
+  }
+
+  return byFactor;
+}
+
+/**
+ * 가설 계산 결과와 근거 자료를 바탕으로 달성 가능성 판정을 수행한다.
+ *
+ * @param {object} hypothesis - calculateHypothesis() 결과 객체
+ * @param {object} evidence - loadEvidence() 또는 normalizeEvidenceData() 결과 객체
+ * @returns {{
+ *   level: string,
+ *   reasons: string[],
+ *   conditions: string[],
+ *   risks: string[],
+ *   byFactor: Record<string, { support: number, against: number }>,
+ *   unverified: object[],
+ *   metrics: {
+ *     verifiedCount: number,
+ *     supportCount: number,
+ *     againstCount: number,
+ *     avgTargetUpsidePct: number | null,
+ *     consensusEpsGrowthPct: number | null,
+ *     requiredEpsGrowthPct: number | null,
+ *     requiredPer: number | null,
+ *     perHigh: number | null,
+ *   }
+ * }}
+ */
+function evaluateVerdict(hypothesis = {}, evidence = {}) {
+  const hyp = hypothesis && typeof hypothesis === 'object' ? hypothesis : {};
+  const hypInput = hyp.input && typeof hyp.input === 'object' ? hyp.input : {};
+  const ev = evidence && typeof evidence === 'object' && !Array.isArray(evidence) ? evidence : {};
+  const summary = ev.summary && typeof ev.summary === 'object' ? ev.summary : {};
+
+  const { verified, unverified } = partitionEvidence(extractRawItems(evidence));
+  const byFactor = buildByFactor(verified);
+
+  const supportItems = verified.filter((item) => item.direction === '지지');
+  const againstItems = verified.filter((item) => item.direction === '반박');
+  const supportCount = supportItems.length;
+  const againstCount = againstItems.length;
+
+  const price = isValidNumber(hypInput.price)
+    ? hypInput.price
+    : isValidNumber(hyp.price)
+      ? hyp.price
+      : isValidNumber(ev.price)
+        ? ev.price
+        : null;
+
+  const per = isValidNumber(hypInput.per)
+    ? hypInput.per
+    : isValidNumber(hyp.per)
+      ? hyp.per
+      : isValidNumber(ev.per)
+        ? ev.per
+        : null;
+
+  const months = isValidNumber(hypInput.months)
+    ? hypInput.months
+    : isValidNumber(hyp.months)
+      ? hyp.months
+      : null;
+
+  const targetReturnPct = isValidNumber(hypInput.targetReturnPct)
+    ? hypInput.targetReturnPct
+    : isValidNumber(hyp.targetReturnPct)
+      ? hyp.targetReturnPct
+      : null;
+
+  const consensusEpsGrowthPct = isValidNumber(summary.consensusEpsGrowthPct)
+    ? summary.consensusEpsGrowthPct
+    : isValidNumber(hypInput.consensusEpsGrowthPct)
+      ? hypInput.consensusEpsGrowthPct
+      : isValidNumber(hyp.consensusEpsGrowthPct)
+        ? hyp.consensusEpsGrowthPct
+        : null;
+
+  const requiredEpsGrowthPct = isValidNumber(hyp.requiredEpsGrowthPct)
+    ? hyp.requiredEpsGrowthPct
+    : null;
+
+  const annualizedReturnPct = isValidNumber(hyp.annualizedReturnPct)
+    ? hyp.annualizedReturnPct
+    : requiredEpsGrowthPct;
+
+  const targetPrice = isValidNumber(hyp.targetPrice) ? hyp.targetPrice : null;
+  const requiredPer = isValidNumber(hyp.requiredPer) ? hyp.requiredPer : null;
+  const requiredPerChangePct = isValidNumber(hyp.requiredPerChangePct)
+    ? hyp.requiredPerChangePct
+    : null;
+
+  const avgTargetPrice = isValidNumber(summary.avgTargetPrice) ? summary.avgTargetPrice : null;
+  const perHigh = isValidNumber(summary.perHigh) ? summary.perHigh : null;
+
+  const avgTargetUpsidePct =
+    isValidNumber(avgTargetPrice) && isValidNumber(price) && price > 0
+      ? round2(((avgTargetPrice - price) / price) * 100)
+      : null;
+
+  const isGrowthTooLow =
+    isValidNumber(consensusEpsGrowthPct) &&
+    isValidNumber(requiredEpsGrowthPct) &&
+    consensusEpsGrowthPct < requiredEpsGrowthPct / 2;
+
+  const isUpsideNegative = isValidNumber(avgTargetUpsidePct) && avgTargetUpsidePct < 0;
+
+  const isPerTooHigh =
+    isValidNumber(requiredPer) && isValidNumber(perHigh) && requiredPer > perHigh;
+
+  const isLow = isGrowthTooLow || isUpsideNegative || isPerTooHigh;
+
+  const hasEnoughGrowth =
+    isValidNumber(consensusEpsGrowthPct) &&
+    isValidNumber(requiredEpsGrowthPct) &&
+    consensusEpsGrowthPct >= requiredEpsGrowthPct;
+
+  const hasEnoughUpside =
+    isValidNumber(avgTargetUpsidePct) &&
+    isValidNumber(targetReturnPct) &&
+    avgTargetUpsidePct >= targetReturnPct;
+
+  const hasEnoughSupport = supportCount >= againstCount;
+
+  const isHigh = hasEnoughGrowth && hasEnoughUpside && hasEnoughSupport;
+
+  let level;
+  if (verified.length < MIN_VERIFIED_EVIDENCE) {
+    level = VERDICT_LEVELS.PENDING;
+  } else if (isLow) {
+    level = VERDICT_LEVELS.LOW;
+  } else if (isHigh) {
+    level = VERDICT_LEVELS.HIGH;
+  } else {
+    level = VERDICT_LEVELS.MEDIUM;
+  }
+
+  const reasons = [];
+  if (level === VERDICT_LEVELS.PENDING) {
+    reasons.push(
+      `출처와 날짜가 확인된 근거가 ${verified.length}건으로 최소 기준(${MIN_VERIFIED_EVIDENCE}건)보다 적어 판단을 보류합니다.`
+    );
+  } else {
+    if (isValidNumber(consensusEpsGrowthPct) && isValidNumber(requiredEpsGrowthPct)) {
+      const comparisonText =
+        consensusEpsGrowthPct >= requiredEpsGrowthPct
+          ? '필요한 수준 이상입니다'
+          : consensusEpsGrowthPct < requiredEpsGrowthPct / 2
+            ? '필요한 수준의 절반 미만입니다'
+            : '필요한 수준에는 다소 못 미칩니다';
+      reasons.push(
+        `증권사 전망 이익(EPS) 성장률은 연 ${formatPct(consensusEpsGrowthPct)}로, 가설 달성에 필요한 연 ${formatPct(requiredEpsGrowthPct)} 대비 ${comparisonText}.`
+      );
+    }
+
+    if (
+      isValidNumber(avgTargetPrice) &&
+      isValidNumber(price) &&
+      isValidNumber(avgTargetUpsidePct)
+    ) {
+      const targetText = isValidNumber(targetReturnPct)
+        ? `가설 목표 수익률(${formatPct(targetReturnPct)})과 비교해 ${
+            avgTargetUpsidePct >= targetReturnPct
+              ? '여력이 충분합니다'
+              : avgTargetUpsidePct < 0
+                ? '현재 주가보다 낮은 수준입니다'
+                : '목표 수익률보다는 낮습니다'
+          }`
+        : `현재 주가 대비 ${formatSignedPct(avgTargetUpsidePct)} 수준입니다`;
+      reasons.push(
+        `증권사 평균 예상 주가(${formatNumber(avgTargetPrice)}원)의 상승 여력은 ${formatSignedPct(avgTargetUpsidePct)}로, ${targetText}.`
+      );
+    }
+
+    if (isValidNumber(requiredPer) && isValidNumber(perHigh)) {
+      reasons.push(
+        `증권사 전망대로 이익이 늘 때 필요한 PER은 ${round2(requiredPer)}배로, 과거 상단(${round2(perHigh)}배)과 비교해 ${
+          isPerTooHigh ? '상단을 넘어섭니다' : '상단 범위 안에 있습니다'
+        }.`
+      );
+    }
+
+    reasons.push(
+      `출처가 확인된 근거 ${verified.length}건 중 지지 ${supportCount}건, 반박 ${againstCount}건입니다.`
+    );
+  }
+
+  if (unverified.length > 0) {
+    reasons.push(
+      `출처 링크나 날짜가 없는 자료 ${unverified.length}건은 확인 필요로 분리해 판정에서 제외했습니다.`
+    );
+  }
+
+  const conditions = [];
+  if (isValidNumber(months) && isValidNumber(targetPrice) && isValidNumber(targetReturnPct)) {
+    const annText = isValidNumber(annualizedReturnPct)
+      ? ` (연환산 ${formatPct(annualizedReturnPct)})`
+      : '';
+    conditions.push(
+      `${months}개월 안에 주가가 ${formatNumber(targetPrice)}원(${formatSignedPct(targetReturnPct)})에 도달해야 합니다${annText}.`
+    );
+  }
+  if (isValidNumber(requiredEpsGrowthPct)) {
+    const perText = isValidNumber(per) ? `현재 PER(${round2(per)}배)` : '현재 PER';
+    conditions.push(
+      `${perText}이 그대로 유지된다면 매년 이익(EPS)이 ${formatPct(requiredEpsGrowthPct)} 이상 성장해야 합니다.`
+    );
+  }
+  if (isValidNumber(requiredPer) && isValidNumber(consensusEpsGrowthPct)) {
+    const changeText = isValidNumber(requiredPerChangePct)
+      ? ` (현재 대비 ${formatSignedPct(requiredPerChangePct)})`
+      : '';
+    conditions.push(
+      `이익이 증권사 전망(연 ${formatPct(consensusEpsGrowthPct)})대로 늘어난다면 PER이 ${round2(requiredPer)}배${changeText}까지 형성되어야 합니다.`
+    );
+  }
+  for (const item of supportItems) {
+    if (item.summary) {
+      conditions.push(`[${item.factor}] ${item.summary}`);
+    }
+  }
+
+  const risks = [];
+  if (verified.length < MIN_VERIFIED_EVIDENCE) {
+    risks.push(
+      `출처가 확인된 근거가 ${verified.length}건으로 부족해 핵심 가정 검증이 어렵습니다.`
+    );
+  }
+  if (isGrowthTooLow) {
+    risks.push(
+      `증권사 전망 이익 성장률(연 ${formatPct(consensusEpsGrowthPct)})이 필요한 성장률(연 ${formatPct(requiredEpsGrowthPct)})의 절반 미만입니다.`
+    );
+  } else if (
+    isValidNumber(consensusEpsGrowthPct) &&
+    isValidNumber(requiredEpsGrowthPct) &&
+    consensusEpsGrowthPct < requiredEpsGrowthPct
+  ) {
+    risks.push(
+      `증권사 전망 이익 성장률(연 ${formatPct(consensusEpsGrowthPct)})이 필요한 성장률(연 ${formatPct(requiredEpsGrowthPct)})보다 낮습니다.`
+    );
+  }
+  if (isUpsideNegative) {
+    risks.push(
+      `증권사 평균 예상 주가(${formatNumber(avgTargetPrice)}원)가 현재 주가(${formatNumber(price)}원)보다 낮아 상승 여력이 ${formatSignedPct(avgTargetUpsidePct)}입니다.`
+    );
+  }
+  if (isPerTooHigh) {
+    risks.push(
+      `필요한 PER(${round2(requiredPer)}배)이 과거 상단(${round2(perHigh)}배)을 넘어 평가 배수 부담이 큽니다.`
+    );
+  }
+  for (const item of againstItems) {
+    if (item.summary) {
+      risks.push(`[${item.factor}] ${item.summary}`);
+    }
+  }
+
+  return {
+    level,
+    reasons,
+    conditions,
+    risks,
+    byFactor,
+    unverified,
+    metrics: {
+      verifiedCount: verified.length,
+      supportCount,
+      againstCount,
+      avgTargetUpsidePct,
+      consensusEpsGrowthPct,
+      requiredEpsGrowthPct,
+      requiredPer,
+      perHigh,
+    },
+  };
+}
+return { VERDICT_LEVELS, MIN_VERIFIED_EVIDENCE, evaluateVerdict };
+})(
+    EvidenceModule.EVIDENCE_FACTORS,
+    EvidenceModule.partitionEvidence
+  );
+  const LensesModule = (() => {
+const LENS_RESULTS = Object.freeze({
+  MATCH: '부합',
+  NEUTRAL: '중립',
+  MISMATCH: '부합하지 않음',
+  NO_DATA: '자료 없음',
+});
+const LENS_DISCLAIMER =
+  '유명 투자자가 공개적으로 밝힌 원칙을 단순화한 규칙입니다. 그 투자자가 직접 평가한 결과가 아닙니다.';
+
+function isValidNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function round2(value) {
+  if (!isValidNumber(value)) {
+    return null;
+  }
+  const rounded = Math.round((value + Math.sign(value) * Number.EPSILON) * 100) / 100;
+  return rounded === 0 ? 0 : rounded;
+}
+
+function evaluatePeterLynchPeg(per, epsGrowthPct) {
+  const name = '피터 린치식 PEG';
+  const rule = 'PER ÷ EPS 성장률(PEG) 1 이하 부합, 1 초과 2 이하 중립, 2 초과 부합하지 않음 (성장률 > 0)';
+
+  if (!isValidNumber(per) || per <= 0 || !isValidNumber(epsGrowthPct) || epsGrowthPct <= 0) {
+    return {
+      name,
+      rule,
+      value: null,
+      result: LENS_RESULTS.NO_DATA,
+    };
+  }
+
+  const rawPeg = per / epsGrowthPct;
+  const value = round2(rawPeg);
+  let result;
+  if (rawPeg <= 1) {
+    result = LENS_RESULTS.MATCH;
+  } else if (rawPeg <= 2) {
+    result = LENS_RESULTS.NEUTRAL;
+  } else {
+    result = LENS_RESULTS.MISMATCH;
+  }
+
+  return { name, rule, value, result };
+}
+
+function evaluateBenjaminGrahamPer(per) {
+  const name = '벤저민 그레이엄식 PER 기준';
+  const rule = 'PER 15 이하 부합, 15 초과 25 이하 중립, 25 초과 부합하지 않음';
+
+  if (!isValidNumber(per) || per <= 0) {
+    return {
+      name,
+      rule,
+      value: null,
+      result: LENS_RESULTS.NO_DATA,
+    };
+  }
+
+  const value = round2(per);
+  let result;
+  if (per <= 15) {
+    result = LENS_RESULTS.MATCH;
+  } else if (per <= 25) {
+    result = LENS_RESULTS.NEUTRAL;
+  } else {
+    result = LENS_RESULTS.MISMATCH;
+  }
+
+  return { name, rule, value, result };
+}
+
+function evaluateWarrenBuffettQuality(roe, debtRatio) {
+  const name = '워런 버핏식 수익성·재무';
+  const rule = 'ROE 15% 이상이고 부채비율 100% 이하 부합, 하나만 충족 중립, 둘 다 미충족 부합하지 않음';
+
+  if (!isValidNumber(roe) || !isValidNumber(debtRatio)) {
+    return {
+      name,
+      rule,
+      value: null,
+      result: LENS_RESULTS.NO_DATA,
+    };
+  }
+
+  const roeOk = roe >= 15;
+  const debtOk = debtRatio <= 100;
+  const value = `ROE ${round2(roe)}% · 부채비율 ${round2(debtRatio)}%`;
+
+  let result;
+  if (roeOk && debtOk) {
+    result = LENS_RESULTS.MATCH;
+  } else if (roeOk || debtOk) {
+    result = LENS_RESULTS.NEUTRAL;
+  } else {
+    result = LENS_RESULTS.MISMATCH;
+  }
+
+  return { name, rule, value, result };
+}
+
+/**
+ * 투자 대가 관점 카드 계산
+ * 입력: { per, epsGrowthPct, roe, debtRatio }
+ * 반환: [{ name, rule, value, result }]
+ */
+function evaluateLenses(params = {}) {
+  const input = params && typeof params === 'object' ? params : {};
+  const { per = null, epsGrowthPct = null, roe = null, debtRatio = null } = input;
+
+  return [
+    evaluatePeterLynchPeg(per, epsGrowthPct),
+    evaluateBenjaminGrahamPer(per),
+    evaluateWarrenBuffettQuality(roe, debtRatio),
+  ];
+}
+return { LENS_RESULTS, LENS_DISCLAIMER, evaluateLenses };
+})();
+
+  const { calculateHypothesis } = HypothesisModule;
+  const { EVIDENCE_FACTORS, normalizeEvidenceData, partitionEvidence } = EvidenceModule;
+  const { evaluateVerdict, VERDICT_LEVELS } = VerdictModule;
+  const { evaluateLenses, LENS_RESULTS } = LensesModule;
+
+  const EMBEDDED_DATASETS = {
+  "000000": {
+    "code": "000000",
+    "name": "샘플전자",
+    "isSample": true,
+    "sampleNotice": "샘플 데이터",
+    "source": "샘플 데이터 (fixtures/000000-evidence.json)",
+    "price": 50000,
+    "eps": 4500,
+    "per": 11.11,
+    "summary": {
+      "consensusEpsGrowthPct": 18.5,
+      "avgTargetPrice": 62000,
+      "reportCount": 12,
+      "perHigh": 15,
+      "perLow": 8.5
+    },
+    "items": [
+      {
+        "type": "증권사 리포트",
+        "title": "[샘플 데이터] 샘플전자, 고부가 전력반도체 비중 확대로 평균 판가 상승 전망",
+        "date": "2026-03-18",
+        "url": "https://example.com/reports/sample-000000-01",
+        "summary": "차세대 전력반도체 제품 비중이 확대되면서 올해 평균 판매단가가 전년 대비 한 자릿수 후반대 상승할 것으로 분석됩니다.",
+        "direction": "지지",
+        "factor": "P"
+      },
+      {
+        "type": "기사",
+        "title": "[샘플 데이터] 디스플레이 구동칩 가격 경쟁 심화, 보급형 라인업 단가 압박",
+        "date": "2026-03-10",
+        "url": "https://example.com/news/sample-000000-02",
+        "summary": "중국 경쟁사의 보급형 구동칩 공급이 늘어나며 일부 범용 제품군의 판가가 하락 압력을 받고 있습니다.",
+        "direction": "반박",
+        "factor": "P"
+      },
+      {
+        "type": "IR 자료",
+        "title": "[샘플 데이터] 2025년 연간 실적 발표 및 2026년 출하량 가이던스",
+        "date": "2026-02-25",
+        "url": "https://example.com/ir/sample-000000-03",
+        "summary": "차량용 디스플레이 고객사 확대로 올해 핵심 반도체 출하량이 전년 대비 15% 이상 증가할 것으로 회사가 제시했습니다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "[샘플 데이터] 글로벌 고객사 신모델 수주 확대에 따른 물량 성장 분석",
+        "date": "2026-03-04",
+        "url": "https://example.com/reports/sample-000000-04",
+        "summary": "주요 세트업체의 하반기 신제품 채택이 확정되며 2분기 이후 가동률과 출하량이 동반 반등할 것으로 추정됩니다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "기사",
+        "title": "[샘플 데이터] 북미 소비 둔화 우려로 IT 세트 출하량 회복 지연 가능성",
+        "date": "2026-02-19",
+        "url": "https://example.com/news/sample-000000-05",
+        "summary": "전방 IT 기기 수요 회복이 예상보다 더뎌질 경우 상반기 부품 주문량이 보수적으로 조정될 수 있습니다.",
+        "direction": "반박",
+        "factor": "Q"
+      },
+      {
+        "type": "IR 자료",
+        "title": "[샘플 데이터] 신규 공정 수율 안정화 및 원가 절감 현황 공유",
+        "date": "2026-02-12",
+        "url": "https://example.com/ir/sample-000000-06",
+        "summary": "미세 공정 수율이 90% 초반까지 개선되면서 단위당 제조원가가 지난해 대비 약 4% 낮아졌습니다.",
+        "direction": "지지",
+        "factor": "C"
+      },
+      {
+        "type": "기사",
+        "title": "[샘플 데이터] 파운드리 웨이퍼 단가 인상 및 감가상각비 증가 부담",
+        "date": "2026-03-02",
+        "url": "https://example.com/news/sample-000000-07",
+        "summary": "외주 웨이퍼 가격 상승과 신규 라인 감가상각비 반영으로 단기 원가율이 1%포인트가량 높아질 수 있습니다.",
+        "direction": "반박",
+        "factor": "C"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "[샘플 데이터] 샘플전자, 과거 5년 PER 밴드 하단 구간에서의 재평가 여력",
+        "date": "2026-03-14",
+        "url": "https://example.com/reports/sample-000000-08",
+        "summary": "현재 PER 11배 수준은 과거 평균과 동종 업계 대비 부담이 적어 이익 성장 확인 시 평가 배수 회복 여력이 있습니다.",
+        "direction": "지지",
+        "factor": "밸류에이션"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "[샘플 데이터] 업종 전반 멀티플 축소 국면에서는 높은 밸류에이션 적용 어려워",
+        "date": "2026-02-28",
+        "url": "https://example.com/reports/sample-000000-09",
+        "summary": "거시 금리 불확실성이 이어지면 반도체 부품 업종의 PER 상단이 과거 고점보다 낮게 제한될 수 있습니다.",
+        "direction": "반박",
+        "factor": "밸류에이션"
+      },
+      {
+        "type": "IR 자료",
+        "title": "[샘플 데이터] 주주환원 정책 및 중기 수익성 개선 계획 안내",
+        "date": "2026-01-29",
+        "url": "https://example.com/ir/sample-000000-10",
+        "summary": "회사는 향후 3년간 배당 성향 확대와 자사주 소각을 병행해 자본 효율성과 시장 평가를 높이겠다고 밝혔습니다.",
+        "direction": "지지",
+        "factor": "밸류에이션"
+      },
+      {
+        "type": "기사",
+        "title": "[샘플 데이터] 출처 링크 미확인 - 신규 해외 고객사 공급 협의 설",
+        "date": "2026-03-15",
+        "url": "",
+        "summary": "해외 완성차 업체와 전력반도체 장기 공급을 논의 중이라는 시장 이야기가 있으나 공식 출처 링크가 확인되지 않았습니다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "[샘플 데이터] 날짜 미기재 - 원재료 가격 변동 민감도 메모",
+        "date": "",
+        "url": "https://example.com/reports/sample-000000-12",
+        "summary": "핵심 원재료 가격이 10% 오를 경우 연간 영업이익률이 소폭 하락할 수 있다는 분석이나 작성 일자가 누락되어 있습니다.",
+        "direction": "반박",
+        "factor": "C"
+      }
+    ]
+  },
+  "000660": {
+    "code": "000660",
+    "name": "SK하이닉스",
+    "collectedAt": "2026-12-05",
+    "note": "에이전트가 수집한 자료입니다. 원문을 확인하세요.",
+    "marketDataNote": "주가, EPS, PER, 증권사 평균 목표주가는 네이버 금융 공개 수치입니다(주가 2026-12-04 종가, EPS·PER 2026년 9월 기준, 목표주가 2026-12-03 집계). 전망 이익 성장률은 최근 4개 분기 EPS 대비 2026년 증권사 추정 EPS(353,926원)의 증가율입니다. ROE와 부채비율은 2025 사업연도, 과거 PER 범위는 최근 사업연도 연말 기준입니다.",
+    "marketDataUrl": "https://m.stock.naver.com/domestic/stock/000660/total",
+    "price": 1268000,
+    "eps": 261625,
+    "per": 4.85,
+    "roe": 44.15,
+    "debtRatio": 45.95,
+    "summary": {
+      "consensusEpsGrowthPct": 35.3,
+      "avgTargetPrice": 2929091,
+      "reportCount": 4,
+      "perHigh": 11.04,
+      "perLow": 6.4
+    },
+    "items": [
+      {
+        "type": "증권사 리포트",
+        "title": "LS증권 - SK하이닉스 (000660) 실적이 쌓이고, 주당 가치가 높아진다",
+        "date": "2026-11-16",
+        "url": "https://msg.ls-sec.co.kr/eum/K_20261114_31922_71.pdf",
+        "summary": "LS증권은 HBM4 출하 확대와 14개 고객사와의 장기공급계약으로 2029년까지 사실상 물량이 완판돼 4분기 영업이익이 102조원에 이를 것이라며 목표주가 240만원을 유지했다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "삼성증권 - SK하이닉스 (000660) 반복되는 의심, 반복되는 수익 기회",
+        "date": "2026-10-29",
+        "url": "https://www.samsungpop.com/common.do?cmd=down&contentType=application/pdf&inlineYn=Y&saveKey=research.pdf&fileName=2010/2026102808082650K_02_02.pdf",
+        "summary": "삼성증권은 2027년 HBM 평균판매단가가 전년 대비 86% 오르고 100조원 규모의 주주환원이 진행되는 등 이익 창출력이 견고하다며 목표주가 300만원을 유지했다.",
+        "direction": "지지",
+        "factor": "P"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "DS투자증권 - SK하이닉스 (000660) 3Q26 Re: 틀렸지만 기분이 좋습니다",
+        "date": "2026-10-28",
+        "url": "https://stock.pstatic.net/stock-research/company/66/20261029_company_583418000.pdf",
+        "summary": "DS투자증권은 4분기 D램 출하량 가이던스 상향과 HBM4 매출 온기 반영을 근거로 2027년 영업이익 추정치를 443.8조원으로 높이며 목표주가 264만원을 유지했다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "SK하이닉스 (000660) 주가전망 - 사상 최대 주주환원: 저평가 해소의 전환점",
+        "date": "2026-10-28",
+        "url": "https://kbthink.com/securities-view.html?docId=20261028152201837K",
+        "summary": "KB증권은 2029년까지 D램과 HBM 물량이 사실상 완판된 가운데 100조원 규모의 역대 최대 주주환원 정책이 역사적 저평가 해소의 계기가 될 것이라며 목표주가 350만원과.",
+        "direction": "지지",
+        "factor": "밸류에이션"
+      },
+      {
+        "type": "IR 자료",
+        "title": "SK하이닉스, 2026년 3분기 경영실적 발표",
+        "date": "2026-10-28",
+        "url": "https://news.skhynix.co.kr/q3-2026-business-results/",
+        "summary": "SK하이닉스는 HBM4 출하 본격화와 서버용 고부가 메모리 판매 확대에 힘입어 2026년 3분기 매출 104조 6,155억원, 영업이익 83조 3,338억원으로 사상 첫 분기 매출 100조원을 돌파했다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "기사",
+        "title": "반토막 났는데 \"주가 더 빠진다\"…하이닉스 결국 터졌다 [종목+]",
+        "date": "2026-11-21",
+        "url": "https://www.hankyung.com/article/2026112113316",
+        "summary": "BNK투자증권은 고객사 과잉재고 축적과 AI 인프라 투자 둔화로 내년 2~3분기 메모리 가격이 크게 하락할 것이라며 SK하이닉스 목표주가를 105만원으로 낮추고 보유 의견을 유지했다.",
+        "direction": "반박",
+        "factor": "P"
+      },
+      {
+        "type": "기사",
+        "title": "[증시키워드] 골드만삭스, 삼성전자·SK하이닉스 목표가↓⋯공급과잉 우려",
+        "date": "2026-11-24",
+        "url": "https://www.etoday.co.kr/news/view/2651941",
+        "summary": "골드만삭스는 중국 업체의 생산 확대와 PC·스마트폰 수요 둔화로 2028년 반도체 공급 부족이 해소되며 메모리 가격이 하락 전환할 수 있다고 보고 SK하이닉스 목표주가를 350만원에서 200만원으로 낮췄다.",
+        "direction": "반박",
+        "factor": "Q"
+      },
+      {
+        "type": "기사",
+        "title": "키움證, SK하이닉스 목표가 180만원으로 하향…\"연말 조정 후 반등\"",
+        "date": "2026-11-17",
+        "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4445069",
+        "summary": "키움증권은 내년 2분기 이후 분기 실적이 정점을 지나 둔화할 가능성과 금리·베타 변동을 반영해 SK하이닉스 목표주가를 210만원에서 180만원으로 하향 조정했다.",
+        "direction": "반박",
+        "factor": "밸류에이션"
+      }
+    ]
+  },
+  "005930": {
+    "code": "005930",
+    "name": "삼성전자",
+    "collectedAt": "2026-12-05",
+    "note": "에이전트가 수집한 자료입니다. 원문을 확인하세요.",
+    "marketDataNote": "주가, EPS, PER, 증권사 평균 목표주가는 네이버 금융 공개 수치입니다(주가 2026-12-04 종가, EPS·PER 2026년 9월 기준, 목표주가 2026-12-03 집계). 전망 이익 성장률은 최근 4개 분기 EPS 대비 2026년 증권사 추정 EPS(45,487원)의 증가율입니다. ROE와 부채비율은 2025 사업연도, 과거 PER 범위는 최근 사업연도 연말 기준입니다.",
+    "marketDataUrl": "https://m.stock.naver.com/domestic/stock/005930/total",
+    "price": 190900,
+    "eps": 31809,
+    "per": 6,
+    "roe": 10.85,
+    "debtRatio": 29.94,
+    "summary": {
+      "consensusEpsGrowthPct": 43,
+      "avgTargetPrice": 458182,
+      "reportCount": 3,
+      "perHigh": 36.84,
+      "perLow": 10.75
+    },
+    "items": [
+      {
+        "type": "증권사 리포트",
+        "title": "삼성전자 (005930) 주가전망 - 수요 조정 징후는 없다",
+        "date": "2026-12-01",
+        "url": "https://kbthink.com/securities-view.html?docId=20261130170743747K",
+        "summary": "KB증권은 메모리 재고가 10일 미만으로 낮고 신규 팹 건설 및 장비 조달 제약으로 2027년에도 D램과 낸드 공급 부족이 심화될 것으로 내다봤다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "한화투자증권 - 삼성전자 (005930) HBM4 경쟁력 회복과 높아지는 이익의 눈높이",
+        "date": "2026-10-30",
+        "url": "https://stock.pstatic.net/stock-research/company/16/20261030_company_5924000.pdf",
+        "summary": "한화투자증권은 3분기 D램과 낸드 판가 상승 및 HBM4 매출 확대로 사상 최대 실적을 달성했다며 목표주가 58만원을 유지했다.",
+        "direction": "지지",
+        "factor": "P"
+      },
+      {
+        "type": "증권사 리포트",
+        "title": "삼성증권 - 삼성전자 (005930) 밀물에 집중하자, 파도는 지나간다",
+        "date": "2026-10-30",
+        "url": "https://www.samsungpop.com/common.do?cmd=down&contentType=application/pdf&inlineYn=Y&saveKey=research.pdf&fileName=2010/2026102917082833K_02_05.pdf",
+        "summary": "삼성증권은 단기 거시 불확실성과 주주환원 실망에도 AI 메모리 호황과 2027년 영업이익 544조원 전망을 근거로 목표주가 40만원을 유지했다.",
+        "direction": "지지",
+        "factor": "밸류에이션"
+      },
+      {
+        "type": "IR 자료",
+        "title": "삼성전자, 2026년 3분기 실적 발표",
+        "date": "2026-10-29",
+        "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-2026%EB%85%84-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C",
+        "summary": "삼성전자는 HBM4 판매 확대와 서버용 SSD 수요 대응에 힘입어 2026년 3분기 연결 매출 195.3조원, 영업이익 107.4조원으로 사상 최대 실적을 기록했다.",
+        "direction": "지지",
+        "factor": "Q"
+      },
+      {
+        "type": "기사",
+        "title": "\"삼성전자 4만원까지 떨어질 수도\"…전문가 전망 나왔다",
+        "date": "2026-11-28",
+        "url": "https://www.hankyung.com/article/2026112857987",
+        "summary": "이주완 애널리스트는 AI 시장 거품 붕괴에 따른 메모리 가격 하락과 미국 가격 담합 소송 장기화 가능성을 들어 삼성전자 주가가 큰 폭으로 조정받을 수 있다고 경고했다.",
+        "direction": "반박",
+        "factor": "밸류에이션"
+      },
+      {
+        "type": "기사",
+        "title": "삼성전자·SK하이닉스 눈높이 낮춘 골드만삭스…2028년 메모리 공급 과잉 우려",
+        "date": "2026-11-24",
+        "url": "http://www.jemin.com/news/articleView.html?idxno=848282",
+        "summary": "골드만삭스는 중국 업체의 생산 확대와 전통 IT 수요 둔화로 2028년 범용 메모리 가격 하락 및 공급 과잉이 우려된다며 삼성전자 목표주가를 50만원에서 35만원으로 낮췄다.",
+        "direction": "반박",
+        "factor": "P"
+      },
+      {
+        "type": "기사",
+        "title": "삼성전자 성과급 격차 6배 이상...메모리 600%·파운드리 100%",
+        "date": "2026-05-16",
+        "url": "https://www.ytn.co.kr/_ln/0104_202605162251594969",
+        "summary": "메모리 사업부의 대규모 이익과 달리 파운드리·시스템LSI 부문은 수조 원대 적자가 이어지며 사업부 간 성과급 격차 확대와 인재 이탈 우려가 제기됐다.",
+        "direction": "반박",
+        "factor": "C"
+      }
+    ]
+  }
+};
+
+  const state = {
+    datasets: {},
+    currentCode: '000000',
+  };
+
+  for (const [code, raw] of Object.entries(EMBEDDED_DATASETS)) {
+    state.datasets[code] = normalizeEvidenceData(raw);
+  }
+
+  const DEFAULT_CODE = state.datasets['005930']
+    ? '005930'
+    : state.datasets['000660']
+      ? '000660'
+      : '000000';
+  state.currentCode = DEFAULT_CODE;
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatNumber(value, suffix) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      return '-';
+    }
+    return Math.round(value).toLocaleString('ko-KR') + (suffix || '');
+  }
+
+  function formatDecimal(value, suffix) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      return '-';
+    }
+    const rounded = Math.round(value * 100) / 100;
+    return rounded + (suffix || '');
+  }
+
+  function formatSignedPct(value) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      return '-';
+    }
+    const rounded = Math.round(value * 100) / 100;
+    return (rounded > 0 ? '+' : '') + rounded + '%';
+  }
+
+  function getVerdictBadgeClass(level) {
+    if (level === VERDICT_LEVELS.HIGH) return 'badge-high';
+    if (level === VERDICT_LEVELS.MEDIUM) return 'badge-medium';
+    if (level === VERDICT_LEVELS.LOW) return 'badge-low';
+    return 'badge-pending';
+  }
+
+  function getLensBadgeClass(result) {
+    if (result === LENS_RESULTS.MATCH) return 'badge-high';
+    if (result === LENS_RESULTS.NEUTRAL) return 'badge-medium';
+    if (result === LENS_RESULTS.MISMATCH) return 'badge-low';
+    return 'badge-pending';
+  }
+
+  function formatLensValue(lens) {
+    if (lens.value === null || lens.value === undefined) {
+      return '자료 없음';
+    }
+    if (typeof lens.value === 'number') {
+      if (lens.name.indexOf('PER') !== -1) {
+        return formatDecimal(lens.value, '배');
+      }
+      return formatDecimal(lens.value, '');
+    }
+    return String(lens.value);
+  }
+
+  function renderLenses(lenses) {
+    const lensesGrid = document.getElementById('lenses-grid');
+    if (!lensesGrid) return;
+
+    lensesGrid.innerHTML = (lenses || [])
+      .map(function (lens) {
+        return (
+          '<article class="lens-card">' +
+            '<div class="lens-header">' +
+              '<h3 class="lens-name">' + escapeHtml(lens.name) + '</h3>' +
+              '<span class="lens-badge ' + getLensBadgeClass(lens.result) + '">' + escapeHtml(lens.result) + '</span>' +
+            '</div>' +
+            '<p class="lens-rule">' + escapeHtml(lens.rule) + '</p>' +
+            '<div class="lens-value">계산값: <strong>' + escapeHtml(formatLensValue(lens)) + '</strong></div>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  function getSafeHref(url) {
+    const trimmed = String(url || '').trim();
+    if (/^https?:\/\/\S+$/i.test(trimmed)) {
+      return trimmed;
+    }
+    return '';
+  }
+
+  function setTodayDefaultDate() {
+    const dateInput = document.getElementById('ev-date');
+    if (dateInput && !dateInput.value) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      dateInput.value = yyyy + '-' + mm + '-' + dd;
+    }
+  }
+
+  function renderEvidenceCards(container, items, emptyMessage) {
+    if (!items.length) {
+      container.innerHTML = '<p class="empty-note">' + escapeHtml(emptyMessage) + '</p>';
+      return;
+    }
+
+    container.innerHTML = items
+      .map(function (item) {
+        const href = getSafeHref(item.url);
+        const linkHtml = href
+          ? '<a class="source-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">출처 링크 열기</a>'
+          : '<span class="missing-source">출처 링크 없음</span>';
+        const reasonHtml = item.reason
+          ? '<div class="unverified-reason">사유: ' + escapeHtml(item.reason) + '</div>'
+          : '';
+        return (
+          '<article class="evidence-card">' +
+            '<div class="evidence-meta">' +
+              '<span class="pill pill-type">' + escapeHtml(item.type) + '</span>' +
+              '<span class="pill pill-factor">요인: ' + escapeHtml(item.factor) + '</span>' +
+              '<span class="evidence-date">' + escapeHtml(item.date || '날짜 미기재') + '</span>' +
+            '</div>' +
+            '<h4 class="evidence-title">' + escapeHtml(item.title || '(제목 없음)') + '</h4>' +
+            '<p class="evidence-summary">' + escapeHtml(item.summary || '') + '</p>' +
+            reasonHtml +
+            '<div class="evidence-footer">' + linkHtml + '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  function renderStockHeader(dataset) {
+    const infoEl = document.getElementById('stock-info');
+    if (!infoEl) return;
+
+    if (!dataset) {
+      infoEl.innerHTML = '<span class="error-text">준비된 종목 자료를 찾을 수 없습니다. 종목코드를 확인해 주세요.</span>';
+      return;
+    }
+
+    const badges = [];
+    if (dataset.isSample) {
+      badges.push('<span class="sample-badge">' + escapeHtml(dataset.sampleNotice || '샘플 데이터') + '</span>');
+    } else {
+      badges.push('<span class="real-badge">실제 종목 자료</span>');
+    }
+    const metaParts = [];
+    if (typeof dataset.price === 'number') {
+      metaParts.push('현재 주가 ' + formatNumber(dataset.price, '원'));
+    }
+    if (typeof dataset.eps === 'number') {
+      metaParts.push('EPS ' + formatNumber(dataset.eps, '원'));
+    }
+    if (typeof dataset.per === 'number') {
+      metaParts.push('PER ' + formatDecimal(dataset.per, '배'));
+    }
+    if (dataset.summary && typeof dataset.summary.avgTargetPrice === 'number') {
+      metaParts.push('증권사 평균 예상 주가 ' + formatNumber(dataset.summary.avgTargetPrice, '원'));
+    }
+    if (dataset.summary && typeof dataset.summary.consensusEpsGrowthPct === 'number') {
+      metaParts.push('전망 이익 성장률 연 ' + formatDecimal(dataset.summary.consensusEpsGrowthPct, '%'));
+    }
+    if (
+      dataset.summary &&
+      typeof dataset.summary.perLow === 'number' &&
+      typeof dataset.summary.perHigh === 'number'
+    ) {
+      metaParts.push(
+        '과거 PER 범위 ' +
+          formatDecimal(dataset.summary.perLow, '배') +
+          '~' +
+          formatDecimal(dataset.summary.perHigh, '배')
+      );
+    }
+
+    let extraNote = '';
+    if (dataset.collectedAt || dataset.note) {
+      const noteParts = [];
+      if (dataset.collectedAt) {
+        noteParts.push('<span id="collected-at">수집일: ' + escapeHtml(dataset.collectedAt) + '</span>');
+      }
+      if (dataset.note) {
+        noteParts.push('<span id="dataset-note-text">' + escapeHtml(dataset.note) + '</span>');
+      }
+      extraNote = '<div class="dataset-note">' + noteParts.join(' · ') + '</div>';
+    }
+
+    const rawForNote = EMBEDDED_DATASETS[dataset.code] || {};
+    let marketNote = '';
+    if (rawForNote.marketDataNote) {
+      marketNote =
+        '<div class="dataset-note" id="market-data-note">' +
+          escapeHtml(rawForNote.marketDataNote) +
+          (rawForNote.marketDataUrl
+            ? ' <a class="source-link" href="' + escapeHtml(rawForNote.marketDataUrl) + '" target="_blank" rel="noopener noreferrer">시세 출처 열기</a>'
+            : '') +
+        '</div>';
+    }
+
+    infoEl.innerHTML =
+      '<div class="stock-title-row">' +
+        '<strong>' + escapeHtml(dataset.name || dataset.code) + ' (' + escapeHtml(dataset.code) + ')</strong>' +
+        badges.join(' ') +
+      '</div>' +
+      (metaParts.length ? '<div class="stock-meta-row">' + escapeHtml(metaParts.join(' · ')) + '</div>' : '') +
+      extraNote +
+      marketNote;
+  }
+
+  function renderResults(dataset, hypothesis, verdict, lenses) {
+    const verdictEl = document.getElementById('verdict');
+    const conditionsEl = document.getElementById('conditions');
+    const supportEl = document.getElementById('support');
+    const againstEl = document.getElementById('against');
+    const unverifiedEl = document.getElementById('unverified');
+
+    const { verified, unverified } = partitionEvidence(dataset.allItems || []);
+    const supportItems = verified.filter(function (item) { return item.direction === '지지'; });
+    const againstItems = verified.filter(function (item) { return item.direction === '반박'; });
+
+    const factorRows = EVIDENCE_FACTORS.map(function (factor) {
+      const counts = (verdict.byFactor && verdict.byFactor[factor]) || { support: 0, against: 0 };
+      return (
+        '<tr>' +
+          '<td>' + escapeHtml(factor) + '</td>' +
+          '<td class="num support-num">' + counts.support + '건</td>' +
+          '<td class="num against-num">' + counts.against + '건</td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    const reasonsHtml = (verdict.reasons || [])
+      .map(function (r) { return '<li>' + escapeHtml(r) + '</li>'; })
+      .join('');
+
+    const perHighText =
+      dataset.summary && typeof dataset.summary.perHigh === 'number'
+        ? '과거 상단 ' + formatDecimal(dataset.summary.perHigh, '배')
+        : '과거 상단 정보 없음';
+
+    verdictEl.innerHTML =
+      '<div class="verdict-top">' +
+        '<div>' +
+          '<div class="section-eyebrow">가설 점검 결과</div>' +
+          '<div class="verdict-badge ' + getVerdictBadgeClass(verdict.level) + '">' + escapeHtml(verdict.level) + '</div>' +
+        '</div>' +
+        '<div class="verdict-counts">' +
+          '확인된 근거 <strong>' + verified.length + '건</strong> ' +
+          '(지지 ' + supportItems.length + ' · 반박 ' + againstItems.length + ' · 확인 필요 ' + unverified.length + ')' +
+        '</div>' +
+      '</div>' +
+      '<div class="metric-grid">' +
+        '<div class="metric-box">' +
+          '<div class="metric-label">목표 주가</div>' +
+          '<div class="metric-value">' + formatNumber(hypothesis.targetPrice, '원') + '</div>' +
+          '<div class="metric-sub">연환산 ' + formatDecimal(hypothesis.annualizedReturnPct, '%') + '</div>' +
+        '</div>' +
+        '<div class="metric-box">' +
+          '<div class="metric-label">PER 유지 시 필요 이익 성장률</div>' +
+          '<div class="metric-value">연 ' + formatDecimal(hypothesis.requiredEpsGrowthPct, '%') + '</div>' +
+          '<div class="metric-sub">증권사 전망 연 ' + formatDecimal(hypothesis.input.consensusEpsGrowthPct, '%') + '</div>' +
+        '</div>' +
+        '<div class="metric-box">' +
+          '<div class="metric-label">전망 이익 달성 시 필요 PER</div>' +
+          '<div class="metric-value">' + formatDecimal(hypothesis.requiredPer, '배') + '</div>' +
+          '<div class="metric-sub">현재 대비 ' + formatSignedPct(hypothesis.requiredPerChangePct) + ' · ' + escapeHtml(perHighText) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="reasons-block">' +
+        '<h3>판정 이유</h3>' +
+        '<ul class="bullet-list">' + reasonsHtml + '</ul>' +
+      '</div>' +
+      '<div class="factor-table-wrap">' +
+        '<h3>요인별 지지·반박 비교 (P / Q / C / 밸류에이션)</h3>' +
+        '<table class="factor-table">' +
+          '<thead><tr><th>요인</th><th class="num">지지</th><th class="num">반박</th></tr></thead>' +
+          '<tbody>' + factorRows + '</tbody>' +
+        '</table>' +
+      '</div>';
+
+    const conditionsHtml = (verdict.conditions || [])
+      .map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; })
+      .join('');
+    const risksHtml = (verdict.risks || [])
+      .map(function (r) { return '<li>' + escapeHtml(r) + '</li>'; })
+      .join('');
+
+    conditionsEl.innerHTML =
+      '<div class="two-col">' +
+        '<div>' +
+          '<h3>가설이 성립하려면 필요한 조건</h3>' +
+          (conditionsHtml ? '<ul class="bullet-list">' + conditionsHtml + '</ul>' : '<p class="empty-note">표시할 조건이 없습니다.</p>') +
+        '</div>' +
+        '<div>' +
+          '<h3>가설을 깨는 요인 (리스크)</h3>' +
+          (risksHtml ? '<ul class="bullet-list risk-list">' + risksHtml + '</ul>' : '<p class="empty-note">표시할 리스크가 없습니다.</p>') +
+        '</div>' +
+      '</div>';
+
+    renderLenses(lenses);
+
+    renderEvidenceCards(
+      supportEl,
+      supportItems,
+      '출처가 확인된 지지 근거가 아직 없습니다.'
+    );
+    renderEvidenceCards(
+      againstEl,
+      againstItems,
+      '출처가 확인된 반박 근거가 아직 없습니다.'
+    );
+    renderEvidenceCards(
+      unverifiedEl,
+      unverified,
+      '확인 필요로 분리된 항목이 없습니다.'
+    );
+  }
+
+  function runEvaluation() {
+    const codeInput = document.getElementById('stock-code');
+    const monthsInput = document.getElementById('months');
+    const returnInput = document.getElementById('target-return');
+    const errorEl = document.getElementById('form-error');
+
+    const code = String(codeInput ? codeInput.value : '').trim();
+    const months = Number(monthsInput ? monthsInput.value : 12);
+    const targetReturnPct = Number(returnInput ? returnInput.value : 15);
+
+    const dataset = state.datasets[code];
+    renderStockHeader(dataset);
+
+    const stockSelect = document.getElementById('stock-select');
+    if (stockSelect && dataset) {
+      stockSelect.value = code;
+    }
+
+    if (!dataset) {
+      const availableCodes = Object.keys(state.datasets).join(', ');
+      if (errorEl) {
+        errorEl.textContent = '등록된 종목코드가 아닙니다. 준비된 종목코드(' + availableCodes + ')를 입력해 주세요.';
+      }
+      return;
+    }
+
+    if (!Number.isFinite(months) || months <= 0) {
+      if (errorEl) {
+        errorEl.textContent = '투자 기간(개월)은 1 이상의 숫자로 입력해 주세요.';
+      }
+      return;
+    }
+
+    if (!Number.isFinite(targetReturnPct) || targetReturnPct <= -100) {
+      if (errorEl) {
+        errorEl.textContent = '목표 수익률(%)은 -100보다 큰 숫자로 입력해 주세요.';
+      }
+      return;
+    }
+
+    if (errorEl) {
+      errorEl.textContent = '';
+    }
+
+    state.currentCode = code;
+
+    const hypothesis = calculateHypothesis({
+      price: dataset.price,
+      eps: dataset.eps,
+      per: dataset.per,
+      months: months,
+      targetReturnPct: targetReturnPct,
+      consensusEpsGrowthPct: dataset.summary ? dataset.summary.consensusEpsGrowthPct : null,
+    });
+
+    const verdict = evaluateVerdict(hypothesis, dataset);
+    const rawDs = EMBEDDED_DATASETS[code] || {};
+    const roeVal =
+      typeof rawDs.roe === 'number'
+        ? rawDs.roe
+        : rawDs.summary && typeof rawDs.summary.roe === 'number'
+          ? rawDs.summary.roe
+          : null;
+    const debtRatioVal =
+      typeof rawDs.debtRatio === 'number'
+        ? rawDs.debtRatio
+        : rawDs.summary && typeof rawDs.summary.debtRatio === 'number'
+          ? rawDs.summary.debtRatio
+          : null;
+    const lenses = evaluateLenses({
+      per: hypothesis.input.per,
+      epsGrowthPct: dataset.summary ? dataset.summary.consensusEpsGrowthPct : null,
+      roe: roeVal,
+      debtRatio: debtRatioVal,
+    });
+    renderResults(dataset, hypothesis, verdict, lenses);
+  }
+
+  function handleAddEvidence(event) {
+    event.preventDefault();
+    const dataset = state.datasets[state.currentCode];
+    const msgEl = document.getElementById('add-evidence-msg');
+
+    if (!dataset) {
+      if (msgEl) msgEl.textContent = '먼저 유효한 종목을 조회해 주세요.';
+      return;
+    }
+
+    const typeEl = document.getElementById('ev-type');
+    const titleEl = document.getElementById('ev-title');
+    const urlEl = document.getElementById('ev-url');
+    const dateEl = document.getElementById('ev-date');
+    const summaryEl = document.getElementById('ev-summary');
+    const directionEl = document.getElementById('ev-direction');
+    const factorEl = document.getElementById('ev-factor');
+
+    const title = String(titleEl.value || '').trim();
+    const summary = String(summaryEl.value || '').trim();
+    const url = String(urlEl.value || '').trim();
+    const date = String(dateEl.value || '').trim();
+
+    if (!title || !summary) {
+      if (msgEl) msgEl.textContent = '제목과 한 줄 요약은 꼭 입력해 주세요.';
+      return;
+    }
+    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      if (msgEl) msgEl.textContent = '작성일은 2026-12-05 같은 형식으로 입력해 주세요.';
+      return;
+    }
+
+    const newItem = {
+      type: typeEl.value,
+      title: title,
+      url: url,
+      date: date,
+      summary: summary,
+      direction: directionEl.value,
+      factor: factorEl.value,
+    };
+
+    const updatedRaw = {
+      ...dataset,
+      items: [...(dataset.allItems || []), newItem],
+    };
+    state.datasets[state.currentCode] = normalizeEvidenceData(updatedRaw);
+
+    titleEl.value = '';
+    urlEl.value = '';
+    summaryEl.value = '';
+
+    if (msgEl) {
+      msgEl.textContent = url && date
+        ? newItem.direction + ' 근거로 추가하고 판정을 다시 계산했습니다.'
+        : '출처 링크 또는 날짜가 없어 "확인 필요"로 분류했습니다.';
+    }
+
+    runEvaluation();
+
+    const badgeEl = document.querySelector('#verdict .verdict-badge');
+    const countsEl = document.querySelector('#verdict .verdict-counts');
+    if (msgEl && badgeEl) {
+      msgEl.textContent +=
+        ' 현재 판정: ' + badgeEl.textContent.trim() +
+        (countsEl ? ' · ' + countsEl.textContent.trim() : '');
+    }
+  }
+
+  function populateStockOptions() {
+    const list = Object.values(state.datasets).sort(function (a, b) {
+      return (a.isSample ? 1 : 0) - (b.isSample ? 1 : 0);
+    });
+    const datalist = document.getElementById('stock-options');
+    if (datalist) {
+      datalist.innerHTML = list
+        .map(function (ds) {
+          const label = ds.name + (ds.isSample ? ' (샘플 데이터)' : '');
+          return '<option value="' + escapeHtml(ds.code) + '">' + escapeHtml(label) + '</option>';
+        })
+        .join('');
+    }
+    const select = document.getElementById('stock-select');
+    if (select) {
+      select.innerHTML = list
+        .map(function (ds) {
+          const suffix = ds.isSample ? ' (샘플 데이터)' : ' (수집 자료)';
+          return (
+            '<option value="' + escapeHtml(ds.code) + '">' +
+              escapeHtml(ds.name + ' (' + ds.code + ')' + suffix) +
+            '</option>'
+          );
+        })
+        .join('');
+      select.value = state.currentCode;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    populateStockOptions();
+    setTodayDefaultDate();
+
+    const stockSelect = document.getElementById('stock-select');
+    const codeInput = document.getElementById('stock-code');
+    if (codeInput) {
+      codeInput.value = DEFAULT_CODE;
+    }
+    if (stockSelect) {
+      stockSelect.addEventListener('change', function () {
+        if (codeInput) {
+          codeInput.value = stockSelect.value;
+        }
+        runEvaluation();
+      });
+    }
+
+    const runBtn = document.getElementById('run');
+    if (runBtn) {
+      runBtn.addEventListener('click', runEvaluation);
+    }
+
+    function runQuickstart(code) {
+      if (codeInput) codeInput.value = code;
+      const monthsInput = document.getElementById('months');
+      const returnInput = document.getElementById('target-return');
+      if (monthsInput) monthsInput.value = '12';
+      if (returnInput) returnInput.value = '30';
+      if (stockSelect && state.datasets[code]) {
+        stockSelect.value = code;
+      }
+      runEvaluation();
+      const verdictEl = document.getElementById('verdict');
+      if (verdictEl && typeof verdictEl.scrollIntoView === 'function') {
+        verdictEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    const trySamsungBtn = document.getElementById('try-samsung');
+    if (trySamsungBtn) {
+      trySamsungBtn.addEventListener('click', function () {
+        runQuickstart('005930');
+      });
+    }
+
+    const tryHynixBtn = document.getElementById('try-hynix');
+    if (tryHynixBtn) {
+      tryHynixBtn.addEventListener('click', function () {
+        runQuickstart('000660');
+      });
+    }
+
+    const hypothesisForm = document.getElementById('hypothesis-form');
+    if (hypothesisForm) {
+      hypothesisForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        runEvaluation();
+      });
+    }
+
+    document.querySelectorAll('.seg-group').forEach(function (group) {
+      const target = document.getElementById(group.getAttribute('data-target'));
+      group.querySelectorAll('.seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (target) {
+            target.value = btn.getAttribute('data-value');
+          }
+          group.querySelectorAll('.seg-btn').forEach(function (other) {
+            const isOn = other === btn;
+            other.classList.toggle('is-active', isOn);
+            other.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+          });
+        });
+      });
+    });
+
+    const addEvidenceForm = document.getElementById('add-evidence-form');
+    if (addEvidenceForm) {
+      addEvidenceForm.addEventListener('submit', handleAddEvidence);
+    }
+
+    runEvaluation();
+  });
+})();
+  </script>
+</body>
+</html>
