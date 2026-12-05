@@ -570,6 +570,125 @@
     .factor-table th, .factor-table td { border-color: #48484a; }
     input, select { background: #111113; border-color: #6a6a6e; }
     .quickstart-bar { padding: 20px; background: #1c1c1e; border: 1px solid #48484a; }
+    /* color-coded sections */
+    body { background: #0b0d12; }
+    header {
+      margin: 24px 0 28px;
+      padding: 56px 32px 40px;
+      border: 1px solid #25304a;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #111a33 0%, #1b2f66 55%, #2a1f5c 100%);
+    }
+    header::before { color: #9db4ff; }
+    section { --accent: #4f8cff; }
+    section:nth-of-type(3) { --accent: #34d399; }
+    section:nth-of-type(4) { --accent: #fbbf24; }
+    section:nth-of-type(5) { --accent: #a78bfa; }
+    section:nth-of-type(6) { --accent: #2dd4bf; }
+    section:nth-of-type(7) { --accent: #94a3b8; }
+    section:nth-of-type(8) { --accent: #60a5fa; }
+    section:nth-of-type(9) { --accent: #f472b6; }
+    .card { background: #151a24; border: 1px solid #2a3244; border-top: 4px solid var(--accent); border-radius: 14px; }
+    .card h2 { border-bottom-color: #2a3244; }
+    .card h2::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 10px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+    .quickstart-bar { background: #151a24; border: 1px solid #2a3244; border-left: 4px solid #4f8cff; border-radius: 14px; }
+    button, .quickstart-btn { background: #3b82f6; border-color: #3b82f6; color: #fff; border-radius: 10px; }
+    button:hover, .quickstart-btn:hover { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .seg-btn { background: transparent; color: #cbd5e1; border: 1px solid #475569; border-radius: 10px; }
+    .seg-btn:hover { background: #1e293b; border-color: #64748b; color: #fff; }
+    .seg-btn.is-active, .seg-btn.is-active:hover { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    input, select { background: #0e1219; border: 1px solid #3b465c; border-radius: 10px; }
+    .metric-box, .evidence-card, .lens-card, .dataset-note, .lens-disclaimer { background: #1c2230; border: 1px solid #323c52; border-radius: 12px; }
+    #support .evidence-card { border-left: 4px solid #34d399; }
+    #against .evidence-card { border-left: 4px solid #f87171; }
+    #unverified .evidence-card { border-left: 4px solid #94a3b8; }
+    .evidence-columns > div:first-child h3 { color: #6ee7a0; }
+    .evidence-columns > div:last-child h3 { color: #ff9c9c; }
+    .verdict-badge { border-radius: 12px; }
+    .pill, .real-badge, .sample-badge, .lens-badge { border-radius: 999px; }
+    .pill-type { background: rgba(79, 140, 255, 0.18); color: #bcd2ff; }
+    .real-badge { border-color: #4f8cff; color: #bcd2ff; }
+    .factor-table th { background: #1c2230; }
+    .factor-table th, .factor-table td { border-color: #323c52; }
+    .source-link { color: #8fb4ff; }
+    footer { border-top-color: #2a3244; }
+    .ai-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+    .ai-grid input { flex: 1 1 260px; width: auto; }
+    @media (max-width: 640px) {
+      header { margin-top: 16px; padding: 32px 20px 26px; }
+      .ai-grid button { flex: 1 1 100%; }
+    }
+    /* light theme */
+    :root {
+      --bg: #f2f4f6;
+      --card: #ffffff;
+      --text: #191f28;
+      --muted: #6b7684;
+      --border: #e5e8eb;
+      --primary: #3182f6;
+      --primary-hover: #1b64da;
+      --high-bg: #e6f7ee;
+      --high-text: #0f7a43;
+      --medium-bg: #fff4d6;
+      --medium-text: #8a5a00;
+      --low-bg: #fdeaea;
+      --low-text: #c0262d;
+      --pending-bg: #eef1f4;
+      --pending-text: #4e5968;
+    }
+    body { background: #f2f4f6; color: #191f28; }
+    header {
+      border: 0;
+      background: linear-gradient(135deg, #3182f6 0%, #1b64da 60%, #4f46e5 100%);
+      box-shadow: 0 8px 24px rgba(49, 130, 246, 0.25);
+    }
+    header::before { color: rgba(255, 255, 255, 0.85); }
+    header h1 { color: #fff; }
+    header p { color: #f1f6ff; }
+    .card { background: #fff; border: 1px solid #e5e8eb; border-top: 4px solid var(--accent); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+    .card h2 { color: #191f28; border-bottom-color: #eef0f3; }
+    .card h3 { color: #333d4b; }
+    label, .seg-field { color: #4e5968; }
+    .quickstart-bar { background: #fff; border: 1px solid #e5e8eb; border-left: 4px solid #3182f6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+    .quickstart-label { color: #6b7684; }
+    button, .quickstart-btn { background: #3182f6; border-color: #3182f6; color: #fff; }
+    button:hover, .quickstart-btn:hover { background: #1b64da; border-color: #1b64da; color: #fff; }
+    .seg-btn { background: #f2f4f6; color: #4e5968; border: 1px solid #d1d6db; }
+    .seg-btn:hover { background: #e5e8eb; border-color: #b0b8c1; color: #191f28; }
+    .seg-btn.is-active, .seg-btn.is-active:hover { background: #3182f6; border-color: #3182f6; color: #fff; }
+    input, select { background: #fff; color: #191f28; border: 1px solid #d1d6db; }
+    input::placeholder { color: #8b95a1; }
+    input:focus, select:focus, button:focus-visible { outline: 2px solid #3182f6; outline-offset: 2px; }
+    .metric-box, .evidence-card, .lens-card, .dataset-note, .lens-disclaimer { background: #f9fafb; border: 1px solid #e5e8eb; color: #4e5968; }
+    .metric-value { color: #191f28; }
+    .evidence-summary { color: #4e5968; }
+    .evidence-title { color: #191f28; }
+    .bullet-list li { color: #333d4b; }
+    .risk-list li { color: #c0262d; }
+    .evidence-columns > div:first-child h3 { color: #0f7a43; }
+    .evidence-columns > div:last-child h3 { color: #c0262d; }
+    #support .evidence-card { border-left: 4px solid #22c55e; }
+    #against .evidence-card { border-left: 4px solid #ef4444; }
+    #unverified .evidence-card { border-left: 4px solid #94a3b8; }
+    .pill-type { background: #e8f3ff; color: #1b64da; }
+    .pill-factor { background: #f2f4f6; color: #4e5968; border: 1px solid #e5e8eb; }
+    .real-badge { background: #e8f3ff; color: #1b64da; border: 1px solid #c9e2ff; }
+    .sample-badge { background: #fff4d6; color: #8a5a00; border: 1px solid #f5d58a; }
+    .factor-table th { background: #f2f4f6; color: #4e5968; }
+    .factor-table th, .factor-table td { border-color: #e5e8eb; }
+    .source-link { color: #1b64da; }
+    .error-text { color: #c0262d; }
+    .evidence-date, .missing-source, .empty-note, .status-msg, .metric-label, .metric-sub, .lens-rule, .stock-meta-row { color: #6b7684; }
+    .stock-info { border-top-color: #eef0f3; }
+    footer { border-top-color: #e5e8eb; color: #6b7684; }
   </style>
 </head>
 <body>
@@ -707,6 +826,20 @@
           <span id="add-evidence-msg" class="status-msg"></span>
         </div>
       </form>
+    </section>
+
+    <section class="card" id="ai-collect">
+      <h2>7. 내 AI로 최신 자료 수집 (선택)</h2>
+      <p class="empty-note">위 기능은 키 없이 모두 동작합니다. Gemini API 키가 있으면 지금 보고 있는 종목의 최신 공개 자료를 AI가 찾아 근거 목록에 추가하고 판정을 다시 계산합니다. AI가 찾은 자료는 제목에 [AI 수집]이 붙고, 출처 링크가 없으면 확인 필요로 분류합니다.</p>
+      <div class="ai-grid">
+        <input id="api-key" type="password" autocomplete="off" placeholder="Gemini API 키 (선택, 없어도 됩니다)" />
+        <button id="check-key" type="button">키 확인</button>
+        <button id="collect-ai" type="button">AI로 자료 수집</button>
+        <button id="remember-key" type="button" class="seg-btn" aria-pressed="false">이 기기에 키 저장: 꺼짐</button>
+        <button id="delete-key" type="button" class="seg-btn">키 지우기</button>
+      </div>
+      <p class="empty-note">키는 이 기기에만 저장되며 AI 제공사(Google)로만 직접 전송됩니다. 저장을 켜지 않으면 페이지를 닫을 때 사라집니다.</p>
+      <div id="ai-status" class="status-msg" role="status"></div>
     </section>
 
     <footer>
@@ -2472,6 +2605,211 @@ return { LENS_RESULTS, LENS_DISCLAIMER, evaluateLenses };
         });
       });
     });
+
+    const AI_STORE_KEY = 'hc_ai_key';
+    const AI_BASE = 'https://generativelanguage.googleapis.com/v1beta/';
+    const apiKeyInput = document.getElementById('api-key');
+    const aiStatus = document.getElementById('ai-status');
+    const rememberBtn = document.getElementById('remember-key');
+    let rememberKey = false;
+
+    function setAiStatus(text) {
+      if (aiStatus) aiStatus.textContent = text;
+    }
+
+    function setRemember(on) {
+      rememberKey = on;
+      if (rememberBtn) {
+        rememberBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        rememberBtn.classList.toggle('is-active', on);
+        rememberBtn.textContent = '이 기기에 키 저장: ' + (on ? '켜짐' : '꺼짐');
+      }
+    }
+
+    function readKey() {
+      return apiKeyInput ? String(apiKeyInput.value || '').trim() : '';
+    }
+
+    function persistKey() {
+      try {
+        if (rememberKey && readKey()) {
+          window.localStorage.setItem(AI_STORE_KEY, readKey());
+        } else {
+          window.localStorage.removeItem(AI_STORE_KEY);
+        }
+      } catch (e) {
+        /* storage unavailable */
+      }
+    }
+
+    try {
+      const savedKey = window.localStorage.getItem(AI_STORE_KEY);
+      if (savedKey && apiKeyInput) {
+        apiKeyInput.value = savedKey;
+        setRemember(true);
+      }
+    } catch (e) {
+      /* storage unavailable */
+    }
+
+    async function listModels(key) {
+      const res = await fetch(AI_BASE + 'models?pageSize=200', { headers: { 'x-goog-api-key': key } });
+      if (!res.ok) {
+        throw new Error('키 확인 실패 (HTTP ' + res.status + ')');
+      }
+      const data = await res.json();
+      const skip = ['lite', 'image', 'tts', 'live', 'audio', 'embedding', 'exp'];
+      const names = (data.models || [])
+        .filter(function (m) {
+          return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0;
+        })
+        .map(function (m) { return String(m.name || ''); })
+        .filter(function (n) {
+          return n.indexOf('gemini') >= 0 && n.indexOf('flash') >= 0 &&
+            skip.every(function (w) { return n.indexOf(w) < 0; });
+        })
+        .sort()
+        .reverse();
+      return names.length ? names[0] : 'models/gemini-flash-latest';
+    }
+
+    function cleanAiText(value, max) {
+      let text = String(value || '').trim();
+      ['매수', '매도', '추천'].forEach(function (word) {
+        text = text.split(word).join('');
+      });
+      return text.slice(0, max);
+    }
+
+    function parseAiItems(text) {
+      const start = text.indexOf('[');
+      const end = text.lastIndexOf(']');
+      if (start < 0 || end <= start) return [];
+      let arr;
+      try {
+        arr = JSON.parse(text.slice(start, end + 1));
+      } catch (e) {
+        return [];
+      }
+      if (!Array.isArray(arr)) return [];
+      const types = ['증권사 리포트', '기사', 'IR 자료'];
+      const factors = ['P', 'Q', 'C', '밸류에이션'];
+      return arr
+        .filter(function (it) {
+          return it && typeof it === 'object' && it.title && it.summary &&
+            (it.direction === '지지' || it.direction === '반박');
+        })
+        .slice(0, 8)
+        .map(function (it) {
+          const url = String(it.url || '').trim();
+          return {
+            type: types.indexOf(it.type) >= 0 ? it.type : '기사',
+            title: '[AI 수집] ' + cleanAiText(it.title, 120),
+            date: String(it.date || '').trim().slice(0, 10),
+            url: url.indexOf('http://') === 0 || url.indexOf('https://') === 0 ? url : '',
+            summary: cleanAiText(it.summary, 300),
+            direction: it.direction,
+            factor: factors.indexOf(it.factor) >= 0 ? it.factor : '밸류에이션',
+          };
+        });
+    }
+
+    async function collectWithAi() {
+      const key = readKey();
+      const dataset = state.datasets[state.currentCode];
+      if (!key) {
+        setAiStatus('API 키를 입력해 주세요. 키가 없어도 위 기능은 그대로 쓸 수 있습니다.');
+        return;
+      }
+      if (!dataset) {
+        setAiStatus('먼저 준비된 종목으로 가설을 점검해 주세요.');
+        return;
+      }
+      setAiStatus('AI가 자료를 찾는 중입니다. 잠시만 기다려 주세요.');
+      try {
+        const model = await listModels(key);
+        const prompt =
+          '한국 상장사 ' + dataset.name + '(' + dataset.code + ')에 대해 최근 6개월 안에 공개된 증권사 리포트, 기사, IR 자료를 웹 검색으로 찾아라. ' +
+          '실제로 검색해서 확인한 자료만 쓰고, 찾지 못한 내용은 지어내지 마라. 출처 주소를 확인하지 못했으면 url 을 빈 문자열로 둬라. ' +
+          '주가가 오른다는 가설을 지지하는 자료와 반박하는 자료를 합쳐 최대 6건 골라, 설명 없이 JSON 배열만 출력하라. ' +
+          '각 항목 형식: {"type":"증권사 리포트|기사|IR 자료","title":"제목","date":"YYYY-MM-DD","url":"출처 주소","summary":"한 문장 요약","direction":"지지|반박","factor":"P|Q|C|밸류에이션"}. ' +
+          'factor 는 가격이면 P, 판매량이면 Q, 비용이면 C, 평가 배수면 밸류에이션이다.';
+        const res = await fetch(AI_BASE + model + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            tools: [{ google_search: {} }],
+          }),
+        });
+        if (!res.ok) {
+          throw new Error('AI 호출 실패 (HTTP ' + res.status + ')');
+        }
+        const data = await res.json();
+        const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+        const text = parts.map(function (p) { return p.text || ''; }).join('');
+        const items = parseAiItems(text);
+        if (!items.length) {
+          setAiStatus('AI 응답에서 쓸 수 있는 자료를 찾지 못했습니다. 준비된 자료로 계속 사용할 수 있습니다.');
+          return;
+        }
+        const current = state.datasets[state.currentCode];
+        state.datasets[state.currentCode] = normalizeEvidenceData({
+          ...current,
+          items: [...(current.allItems || []), ...items],
+        });
+        persistKey();
+        runEvaluation();
+        const withSource = items.filter(function (it) { return it.url && it.date; }).length;
+        setAiStatus(
+          'AI가 찾은 자료 ' + items.length + '건을 추가하고 판정을 다시 계산했습니다 (출처 있음 ' + withSource +
+          '건, 확인 필요 ' + (items.length - withSource) + '건). AI가 찾은 자료는 틀릴 수 있으니 출처 링크를 열어 확인하세요.'
+        );
+      } catch (err) {
+        setAiStatus((err && err.message ? err.message : 'AI 호출에 실패했습니다') + '. 준비된 자료로 계속 사용할 수 있습니다.');
+      }
+    }
+
+    const checkKeyBtn = document.getElementById('check-key');
+    if (checkKeyBtn) {
+      checkKeyBtn.addEventListener('click', async function () {
+        const key = readKey();
+        if (!key) {
+          setAiStatus('API 키를 입력해 주세요. 키가 없어도 위 기능은 그대로 쓸 수 있습니다.');
+          return;
+        }
+        setAiStatus('키를 확인하는 중입니다.');
+        try {
+          const model = await listModels(key);
+          persistKey();
+          setAiStatus('등록 완료. 사용할 모델: ' + model.replace('models/', ''));
+        } catch (err) {
+          setAiStatus((err && err.message ? err.message : '키 확인 실패') + '. 키를 다시 확인해 주세요.');
+        }
+      });
+    }
+
+    const collectAiBtn = document.getElementById('collect-ai');
+    if (collectAiBtn) {
+      collectAiBtn.addEventListener('click', collectWithAi);
+    }
+
+    if (rememberBtn) {
+      rememberBtn.addEventListener('click', function () {
+        setRemember(!rememberKey);
+        persistKey();
+      });
+    }
+
+    const deleteKeyBtn = document.getElementById('delete-key');
+    if (deleteKeyBtn) {
+      deleteKeyBtn.addEventListener('click', function () {
+        if (apiKeyInput) apiKeyInput.value = '';
+        setRemember(false);
+        persistKey();
+        setAiStatus('키를 지웠습니다.');
+      });
+    }
 
     const addEvidenceForm = document.getElementById('add-evidence-form');
     if (addEvidenceForm) {
